@@ -1,0 +1,32 @@
+{% assign video_base = '/files/' | append: include.stem %}
+{% assign video_standard = video_base | append: '-720p.mp4' | relative_url %}
+{% assign aria_label = include.aria | default: '' %}
+{% if aria_label == '' %}
+  {% assign aria_label = include.distance | append: '-foot motor speed control test' %}
+{% endif %}
+{% assign figcaption = include.caption | default: '' %}
+{% if figcaption == '' %}
+  {% capture figcaption %}{{ include.distance }}-foot prototype test · <a href="{{ video_standard }}" download>Download the {{ include.distance }}-foot recording (720p)</a>{% endcapture %}
+{% endif %}
+{% assign download_label = include.download | default: '' %}
+{% if download_label == '' %}
+  {% assign download_label = include.distance | append: '-foot test video' %}
+{% endif %}
+<figure data-video-quality{% if include.figure_class %} class="{{ include.figure_class }}"{% endif %}>
+  <video id="{{ include.stem }}" controls loading="lazy" width="{{ include.width | default: 1280 }}" height="{{ include.height | default: 720 }}" preload="none" playsinline
+      aria-label="{{ aria_label }}"
+      poster="{{ include.poster | relative_url }}">
+    <source src="{{ video_standard }}" type="video/mp4">
+    <a href="{{ video_standard }}">Download the {{ download_label }}</a>
+  </video>
+  <div class="video-quality" hidden>
+    <label for="{{ include.stem }}-quality">Quality <span data-video-resolution>720p</span></label>
+    <input id="{{ include.stem }}-quality" type="range" min="0" max="2" value="1"
+        aria-label="Video quality for {{ aria_label | escape }}" aria-valuetext="720p"
+        aria-controls="{{ include.stem }}"
+        data-video-low="{{ video_base | append: '-480p.mp4' | relative_url }}"
+        data-video-standard="{{ video_standard }}"
+        data-video-high="{{ video_base | append: '-1080p.mp4' | relative_url }}">
+  </div>
+  <figcaption>{{ figcaption }}</figcaption>
+</figure>

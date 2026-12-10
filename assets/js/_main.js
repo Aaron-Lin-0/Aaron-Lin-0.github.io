@@ -155,6 +155,48 @@ function initProjectToc() {
   }
 }
 
+function initVideoQuality() {
+  document.querySelectorAll('[data-video-quality-grid]').forEach(grid => {
+    grid.querySelectorAll('[data-video-quality]').forEach(figure => {
+      const video = figure.querySelector('video');
+      const controls = figure.querySelector('.video-quality');
+      const slider = controls.querySelector('input');
+      const resolution = controls.querySelector('[data-video-resolution]');
+      const sources = [slider.dataset.videoLow, slider.dataset.videoStandard, slider.dataset.videoHigh];
+      const labels = ['480p', '720p', '1080p'];
+      let selected = 1;
+      let previousPlayback;
+
+      // Match the HTML source even if the browser restores a saved form value.
+      slider.value = selected;
+      controls.hidden = false;
+      slider.addEventListener('input', () => {
+        resolution.textContent = labels[slider.valueAsNumber];
+        slider.setAttribute('aria-valuetext', resolution.textContent);
+      });
+      slider.addEventListener('change', () => {
+        const next = slider.valueAsNumber;
+        if (next === selected) return;
+        selected = next;
+        previousPlayback ??= {
+          time: video.currentTime,
+          wasPlaying: !video.paused && !video.ended,
+          rate: video.playbackRate,
+        };
+        if (video.readyState >= 1 || previousPlayback.wasPlaying) video.preload = 'metadata';
+        video.src = sources[selected];
+      });
+      video.addEventListener('loadedmetadata', () => {
+        if (!previousPlayback) return;
+        video.currentTime = Math.min(previousPlayback.time, video.duration);
+        video.playbackRate = previousPlayback.rate;
+        if (previousPlayback.wasPlaying) video.play().catch(() => {});
+        previousPlayback = undefined;
+      });
+    });
+  });
+}
+
 /* ==========================================================================
    Actions that should occur when the page has been fully loaded
    ========================================================================== */
@@ -174,6 +216,7 @@ $(document).ready(function () {
 
   // Add progressive navigation for longer project case studies
   initProjectToc();
+  initVideoQuality();
 
   // Preserve the existing footer spacing after viewport changes.
   var bumpIt = function () {

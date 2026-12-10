@@ -59,7 +59,7 @@ I tested microphone directional sensitivity across an azimuthal sweep and docume
 
 ## Selected academic projects
 
-- **[2.5-DOF Cartesian fishing game]({{ '/projects/me360/' | relative_url }}):** I led SolidWorks design for the joystick-controlled gantry and modeled and 3D-printed seven custom mounts and brackets. Magnetic pickup and release worked in all three prototype test cycles. The team demonstrated all three timed rounds in class.
+- **[Cartesian fishing game]({{ '/projects/me360/' | relative_url }}):** I led SolidWorks design for the joystick-controlled gantry and modeled and 3D-printed seven custom mounts and brackets. A hand-guided test recorded three magnetic pickups and releases. The team demonstrated all three rounds in class.
 - **[The Deskinator]({{ '/projects/ek210-deskinator/' | relative_url }}):** I wrote the Arduino C++ navigation firmware and helped troubleshoot suction. The team upgraded the drivetrain from 6 V motors to 12 V, 300 RPM motors. The robot collected 72 of 95 rice grains (76%) in a hand-held suction test, and our team placed in the top four of about 20 groups.
 - **[Cartesian pen plotter exercise]({{ '/projects/me360-plotter/' | relative_url }}):** Our team developed a single lead-screw stage into a two-axis plotter. I connected my computer to the motor controller and sent square and circular G-code paths through Repetier-Host.
 - **[Room temperature monitor]({{ '/projects/ek131-temp-sensor/' | relative_url }}):** I built an enclosed Arduino monitor that displays Celsius and Fahrenheit and signals temperatures outside 60–75°F.
