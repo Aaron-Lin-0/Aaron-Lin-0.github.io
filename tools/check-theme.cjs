@@ -12,7 +12,8 @@ for (const failure of ['none', 'read', 'write']) {
       const html = {}, button = {};
       const document = {
         documentElement: { setAttribute: (key, value) => { html[key] = value; } },
-        querySelector: selector => { if (selector === '[data-project-toc]') tocQueries++; return null; }
+        querySelector: selector => { if (selector === '[data-project-toc]') tocQueries++; return null; },
+        querySelectorAll: () => []
       };
       const context = vm.createContext({
         document,
