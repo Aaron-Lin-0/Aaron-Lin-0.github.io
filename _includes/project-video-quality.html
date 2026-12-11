@@ -20,13 +20,12 @@
     <a href="{{ video_standard }}">Download the {{ download_label }}</a>
   </video>
   <div class="video-quality" hidden>
-    <label for="{{ include.stem }}-quality">Quality <span data-video-resolution>720p</span></label>
-    <input id="{{ include.stem }}-quality" type="range" min="0" max="2" value="1"
-        aria-label="Video quality for {{ aria_label | escape }}" aria-valuetext="720p"
-        aria-controls="{{ include.stem }}"
-        data-video-low="{{ video_base | append: '-480p.mp4' | relative_url }}"
-        data-video-standard="{{ video_standard }}"
-        data-video-high="{{ video_base | append: '-1080p.mp4' | relative_url }}">
+    <label for="{{ include.stem }}-quality">Quality</label>
+    <select id="{{ include.stem }}-quality" aria-label="Video quality for {{ aria_label | escape }}" aria-controls="{{ include.stem }}">
+      <option value="{{ video_base | append: '-480p.mp4' | relative_url }}">480p</option>
+      <option value="{{ video_standard }}" selected>720p</option>
+      <option value="{{ video_base | append: '-1080p.mp4' | relative_url }}">1080p</option>
+    </select>
   </div>
   <figcaption>{{ figcaption }}</figcaption>
 </figure>
