@@ -7,7 +7,9 @@ title: Motor-driven lifting gearbox
 permalink: /projects/me358-gearbox/
 kicker: Mechanical design · Completed
 context: "Boston University · ME359: Introduction to CAD/CAM · Fall 2026"
-summary: We designed a single-stage gearbox around a supplied motor and spur gears, with a 7 kg design target. In the recorded bench test, it lifted a jug marked 6.35 kg.
+summary: >-
+  I modeled the gearbox and machined both shafts for a 7 kg design load. In the bench test, we lifted a jug marked 6.35 kg.
+  <a href="#objective-and-demonstration">Watch the 30-second bench test</a>.
 feature_order: 12
 sort_date: "2026-12-02"
 card_title: Motor-driven lifting gearbox
@@ -15,7 +17,7 @@ card_category: Mechanical design
 status: Completed
 project_group: engineering
 excerpt: I led the SolidWorks assembly design and machined both shafts for a compact 18-to-24-tooth gearbox.
-result: We lifted a 6.35 kg jug in the recorded bench test, with an estimated average speed of 2.3 cm/s over a 12-second segment.
+result: From 0:08 to 0:20, I estimate the 6.35 kg jug rose 28 cm, averaging 2.3 cm/s. I couldn't verify the full 2 ft of required travel from the video.
 tldr_role: CAD lead
 tldr_contribution: I modeled the gearbox and pulley in SolidWorks, machined both shafts, and prepared the cover profile for laser cutting.
 tools: SolidWorks · Fusion 360 CAM · CNC milling and turning · Laser cutting
@@ -31,11 +33,11 @@ hero_fit: intrinsic
 hero_caption: The gearbox bolts to the supplied motor fixture and winds the lifting line on a printed spool.
 ---
 
-[Watch the bench test](#objective-and-demonstration) · [Review the requirements](#requirements-and-verification)
+[Review the requirements](#requirements-and-verification)
 
 ## Objective and demonstration
 
-I designed the assembly around the supplied motor fixture, modeled the output pulley, and machined both shafts. Our team assembled the gearbox and lifted a **6.35 kg jug** in the recorded bench run. The jug starts on the floor and is hanging from the line at **0:29**.
+The jug starts on the floor. At **0:29** it hangs clear of the floor.
 
 <figure class="video-feature video-feature--portrait">
   <video controls loading="lazy" width="580" height="1280" preload="none" playsinline aria-label="Gearbox bench test with a 6.35 kg jug" poster="{{ '/images/projects/me358-gearbox/bench-test-poster.jpg' | relative_url }}">
@@ -79,7 +81,7 @@ At steady lift, the 7 kg design load puts about **68.6 N** of tension on the lin
 
 </div>
 
-We chose the small gears first and sized the winding end of the output shaft around that ratio. The 36-to-48 pair also gives **75 rpm** and needs twice the shaft spacing. At the assumed winding radius, the smaller pair leaves **0.54 kgf·cm** of torque margin and gives a calculated lift speed of **3.69 cm/s**. The SolidWorks motion study returned **3.70 cm/s** with the motor speed fixed at 100 rpm. Both values describe the modeled lift.
+We chose the small gears first and sized the winding end of the output shaft around that ratio. The 36-to-48 pair also gives **75 rpm** and needs twice the shaft spacing. At the assumed winding radius, the smaller pair leaves **0.54 kgf·cm** of torque margin and gives a calculated lift speed of **3.69 cm/s**. The SolidWorks motion study returned **3.70 cm/s** with the motor speed fixed at 100 rpm.
 
 ## Fabrication
 

@@ -7,7 +7,10 @@ title: Motor speed control cart
 permalink: /projects/me360-speed-control/
 kicker: Electromechanical design · Completed build
 context: Boston University · ME360 · Fall 2026
-summary: We built a four-wheel cart to carry a freestanding piece of 80/20 aluminum extrusion measuring 1 × 1 × 12 inches. We tuned the acceleration and braking to make the round trip quickly while keeping the bar upright.
+summary: >-
+  I designed the chassis in SolidWorks for a cart carrying a freestanding 12-inch aluminum bar.
+  Our team drove the cart 6 ft out and back in one class trial and 10 ft out and back in the other. The bar was upright at the end of both runs.
+  <a href="#run-footage-and-class-trials">Watch the 10 ft practice run</a>.
 feature_order: 13
 sort_date: "2026-12-09"
 card_title: Motor speed control cart
@@ -30,13 +33,13 @@ hero_height: 1056
 hero_caption: The cart at the end of the 10 ft practice run, with the bar upright on the baseplate.
 ---
 
-[Watch the practice run](#run-footage-and-class-trials) · [Review the requirements](#requirements-and-verification)
+[Review the requirements](#requirements-and-verification)
 
 ## Run footage and class trials
 
-In class, we completed the 6 ft and 10 ft out-and-back trials with the bar upright at the final stop. Those distances are one way.
+The programmed 10 ft out-and-back cycle takes 14.1 s. In the practice video, the cart takes about 14 s from first motion to final stop.
 
-The video shows the 10 ft practice run. We also completed 5 ft and 7 ft practice runs with the bar upright.
+We also completed 5 ft and 7 ft practice runs with the bar upright.
 
 {% capture lead_caption %}10 ft practice run, out and back · Silent. <a href="{{ '/files/me360-speed-control-10ft-720p.mp4' | relative_url }}" download>Download the 10 ft practice run (720p)</a>.{% endcapture %}
 <div class="video-grid video-grid--single" data-video-quality-grid>
@@ -124,7 +127,7 @@ The rotary study uses the Arduino velocity profile for the 10 ft round trip. I r
 </figure>
 </div>
 
-The Arduino sketch we used plans each leg from rest to rest. With its 10 ft setting, it calls for **0.94 ft/s² outbound**, **0.80 ft/s² on the return**, and a **0.5 s pause** before reversing. The gentler return and pause give the bar time to settle. The nominal reference cycle is **14.1 s**.
+The Arduino sketch we used plans each leg from rest to rest. With its 10 ft setting, it calls for **0.94 ft/s² outbound**, **0.80 ft/s² on the return**, and a **0.5 s pause** before reversing. The gentler return and pause give the bar time to settle. The full profile takes **14.1 s**.
 
 {% include project-figure.html src="/images/projects/me360/speed-control-planned-velocity.png" alt="Planned signed velocity over time, peaking at 3.06 feet per second outbound and 2.82 feet per second in reverse, with a half-second pause at the far end" width="1440" height="750" caption="Planned velocity for 10 ft each way, calculated from the sketch we used." %}
 
