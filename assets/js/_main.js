@@ -160,22 +160,15 @@ function initVideoQuality() {
     grid.querySelectorAll('[data-video-quality]').forEach(figure => {
       const video = figure.querySelector('video');
       const controls = figure.querySelector('.video-quality');
-      const slider = controls.querySelector('input');
-      const resolution = controls.querySelector('[data-video-resolution]');
-      const sources = [slider.dataset.videoLow, slider.dataset.videoStandard, slider.dataset.videoHigh];
-      const labels = ['480p', '720p', '1080p'];
-      let selected = 1;
+      const quality = controls.querySelector('select');
+      let selected = video.querySelector('source').getAttribute('src');
       let previousPlayback;
 
       // Match the HTML source even if the browser restores a saved form value.
-      slider.value = selected;
+      quality.value = selected;
       controls.hidden = false;
-      slider.addEventListener('input', () => {
-        resolution.textContent = labels[slider.valueAsNumber];
-        slider.setAttribute('aria-valuetext', resolution.textContent);
-      });
-      slider.addEventListener('change', () => {
-        const next = slider.valueAsNumber;
+      quality.addEventListener('change', () => {
+        const next = quality.value;
         if (next === selected) return;
         selected = next;
         previousPlayback ??= {
@@ -184,7 +177,7 @@ function initVideoQuality() {
           rate: video.playbackRate,
         };
         if (video.readyState >= 1 || previousPlayback.wasPlaying) video.preload = 'metadata';
-        video.src = sources[selected];
+        video.src = selected;
       });
       video.addEventListener('loadedmetadata', () => {
         if (!previousPlayback) return;
