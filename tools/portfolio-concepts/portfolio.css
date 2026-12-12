@@ -1,0 +1,395 @@
+/* The three studies share content and navigation, but use different page compositions. */
+:root {
+  color-scheme: dark;
+  --paper: #080f19;
+  --hero: #08111e;
+  --ink: #f3f7fb;
+  --secondary: #aab9ca;
+  --line: #253340;
+  --accent: #65e1f9;
+  --solid: #081620;
+  --face: 'Manrope', 'Avenir Next', sans-serif;
+  --body: 'DM Sans', 'Segoe UI', sans-serif;
+  --mono: 'DM Mono', Consolas, monospace;
+  --radius: 7px;
+  --gutter: clamp(24px,6.7vw,110px);
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --paper: #fbfcfd;
+  --hero: #eef5f9;
+  --ink: #0b1b2c;
+  --secondary: #425568;
+  --line: #c8d3dd;
+  --accent: #006889;
+  --solid: white;
+}
+[data-design="workshop"] {
+  --paper: #f9f6ef;
+  --hero: var(--paper);
+  --ink: #211f19;
+  --secondary: #5c584f;
+  --line: #cac4b8;
+  --accent: #b53817;
+  --solid: #fff;
+  --face: 'Fraunces', Georgia, serif;
+  --radius: 0px;
+}
+[data-design="workshop"][data-theme="dark"] {
+  --paper: #1b1916;
+  --ink: #faf5ec;
+  --secondary: #c8bfb4;
+  --line: #514a43;
+  --accent: #ff936e;
+  --solid: #231812;
+}
+[data-design="assembly"] {
+  --paper: #fafbfe;
+  --hero: #eaf0fb;
+  --ink: #0d203e;
+  --secondary: #394e6a;
+  --line: #becde5;
+  --accent: #144fcd;
+  --solid: white;
+  --face: 'Barlow Condensed', Impact, sans-serif;
+  --radius: 2px;
+}
+[data-design="assembly"][data-theme="dark"] {
+  --paper: #101826;
+  --hero: #101e37;
+  --ink: #f5f8ff;
+  --secondary: #b3c2da;
+  --line: #354869;
+  --accent: #94c1ff;
+  --solid: #081b39;
+}
+* { box-sizing: border-box }
+[hidden], .clean .picker,
+[data-design="assembly"] .nozzle-cad, [data-design="workshop"] .belt,
+html:not([data-design="flow"]) .flow-only,
+html:not([data-design="workshop"]) .workshop-only,
+html:not([data-design="assembly"]) .assembly-only { display: none !important }
+body, h1, h2, h3, p, figure { margin: 0 }
+html { scroll-padding-top: 24px }
+body { background: var(--paper); color: var(--ink); font: 16px/1.55 var(--body); -webkit-font-smoothing: antialiased }
+button, a, summary { color: inherit; cursor: pointer; text-decoration: none; -webkit-tap-highlight-color: transparent }
+button { border: 0; background: none; padding: 0; font: inherit }
+a, button { transition: color 160ms, background-color 160ms, border-color 160ms }
+a:hover, button:hover { color: var(--accent) }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+img { display: block; height: auto; width: 100% }
+.symbols { position: absolute; width: 0; height: 0 }
+.icon { width: 1.08em; height: 1.08em; stroke: currentColor; fill: none; stroke-width: 1.8; vertical-align: -.16em; flex: none }
+.down { transform: rotate(90deg) }
+.up { transform: rotate(-90deg) }
+.back { transform: rotate(180deg) }
+.wrap { width: min(calc(100% - var(--gutter) * 2),1350px); margin-inline: auto }
+.skip { position: fixed; top: -100px; left: 12px; background: var(--paper); padding: 10px; z-index: 20 }
+.skip:focus { top: 12px }
+header { position: relative; z-index: 3; border-bottom: 1px solid var(--line); background: var(--hero) }
+.bar, .brand, nav, .resume, .actions, .actions a, .availability, .section-head, .links, .pager, .views, .modes, .instruments, .legend { display: flex; align-items: center }
+.bar { font-size: 15px; font-weight: 700; gap: 23px; min-height: 82px }
+.brand { margin-right: auto; gap: 14px; white-space: nowrap }
+.al { width: 43px }
+.wordmark { font: 700 21px/1 var(--face); letter-spacing: -.045em }
+.imprint, .meta { font: 400 12px/1.45 var(--mono); text-transform: uppercase; letter-spacing: .06em }
+nav { gap: clamp(20px,2.85vw,52px); margin-right: 10px }
+nav a { line-height: 44px; font-weight: 400 }
+.resume { border: 1px solid color-mix(in srgb,var(--ink) 36%,transparent); padding: 9px 17px; gap: 13px; border-radius: var(--radius) }
+.resume:hover { border-color: var(--accent) }
+#theme, #menu { display: grid; place-items: center; min-width: 38px; height: 44px; font-size: 19px }
+#menu { display: none }
+.hero { position: relative; isolation: isolate; overflow: hidden; background: var(--hero); border-bottom: 1px solid var(--line) }
+.intro { display: grid; grid-template-columns: 44% 56%; align-items: center; min-height: clamp(535px,41vw,690px) }
+.identity { padding-block: 72px 82px; position: relative; z-index: 1 }
+.availability { color: var(--accent); gap: 11px; font: 400 13px/1.5 var(--mono) }
+.availability span { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px color-mix(in srgb,currentColor 10%,transparent); margin-left: 4px }
+h1, h2, h3 { font-family: var(--face); line-height: 1.08; letter-spacing: -.045em }
+h1 { width: max-content; font-size: clamp(76px,7.8vw,126px); letter-spacing: -.065em; word-spacing: .051em; line-height: 1; margin: 23px 0 14px -.052em }
+.role { font: 400 clamp(23px,2.05vw,35px)/1.3 var(--face); letter-spacing: -.026em }
+.summary { max-width: 410px; margin: 22px 0 32px; color: var(--secondary); font-size: clamp(17px,1.3vw,21px); line-height: 1.55; text-wrap: pretty }
+.actions { gap: 31px; font-size: 15px; font-weight: 700 }
+.actions a { gap: 11px; min-height: 48px }
+.actions .primary { padding: 0 21px; gap: 20px; color: var(--solid); background: var(--accent); border-radius: var(--radius) }
+.actions .primary:hover { background: var(--ink) }
+
+/* Airfoil study. Full-bleed canvas is masked away from the text column. */
+.hero::before {
+  content: ''; position: absolute; inset: 0; z-index: -2; opacity: .16;
+  background: radial-gradient(circle, var(--secondary) .7px,transparent .95px) center / 23px 23px;
+  mask-image: linear-gradient(90deg, transparent 18%, black 59%);
+}
+.air { align-self: stretch; display: flex; align-items: end; justify-content: center; padding-bottom: 32px }
+.field { position: absolute; inset: 0 0 0 max(27%,calc(50% - 390px)); z-index: -1;
+  mask-image: linear-gradient(90deg, transparent, black 32%) }
+.field canvas { width: 100%; height: 100%; position: absolute; inset: 0 }
+.field noscript img { width: 66%; position: absolute; right: 5%; top: 30% }
+.instruments { gap: 9px; font: 12px/1.35 var(--mono); color: var(--secondary) }
+.legend { gap: 14px; margin-right: 18px }
+.spectrum { height: 5px; border-radius: 2px; width: clamp(75px,7vw,140px); background: linear-gradient(90deg,#383cc8,#229ffd,#1fe8df,#fcdd73,#ff5c28) }
+.modes, #motion { padding: 3px; border: 1px solid color-mix(in srgb,var(--secondary) 32%,transparent); background: var(--hero); border-radius: 7px }
+.modes button, #motion { min-width: 55px; min-height: 30px; border-radius: 4px }
+.modes [aria-pressed="true"] { background: color-mix(in srgb,var(--accent) 13%,var(--hero)); color: var(--accent) }
+#motion { min-width: 38px; min-height: 38px; display: grid; place-items: center; border-radius: 7px; font-size: 14px }
+#motion:disabled { color: var(--secondary); cursor: default; opacity: .45 }
+
+/* Shared content. */
+.chapter { padding-block: clamp(52px,4.3vw,84px) clamp(68px,6vw,110px) }
+.chapter + .chapter { border-top: 1px solid var(--line) }
+.section-head { justify-content: space-between; gap: 16px; margin-bottom: 32px }
+h2 { font-size: clamp(32px,2.9vw,50px) }
+h3 { font-size: clamp(22px,1.75vw,31px); letter-spacing: -.032em; line-height: 1.17 }
+.section-head a, .profile a, .job a, .links a { font-size: 15px; color: var(--accent); white-space: nowrap }
+.section-head .icon, .links .icon, .profile .icon, .slides .icon, .drawing .icon { margin-left: 6px }
+:is(.section-head,.profile,.job,.links,.slides,.drawing) a:hover { text-decoration: underline; text-underline-offset: 4px }
+.projects { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 54px 25px }
+.project { position: relative; min-width: 0 }
+.project > .icon { position: absolute; right: 0; top: 0; width: 20px; height: 20px }
+[data-design="flow"] .project > .icon { display: none }
+.photo { overflow: hidden; aspect-ratio: 1.62; border-radius: var(--radius); background: var(--line) }
+.photo img { height: 100%; object-fit: cover; transition: transform 350ms }
+.cad { background: #e0e5ea }
+.cad img { object-fit: contain; padding: 5%; mix-blend-mode: multiply }
+.argo img { object-fit: cover; object-position: 88% center; padding: 0; transform: scale(1.6); transform-origin: 95% 53% }
+.project:hover .photo:not(.argo) img { transform: scale(1.04) }
+.project-body { padding-top: 22px }
+.meta { color: var(--accent); display: block }
+.project h3 { margin-block: 9px 11px }
+.project p, .job p, .profile p, .slides p { color: var(--secondary); text-wrap: pretty }
+.job { display: grid; grid-template-columns: 1fr 1.55fr 1.65fr; gap: 30px; padding-top: 28px; border-top: 1px solid var(--line) }
+.job + .job { margin-top: 34px }
+.job .meta { margin-top: 7px; color: var(--secondary) }
+.job a { display: inline-block; margin-top: 8px }
+.profile { display: grid; grid-template-columns: minmax(155px,21%) minmax(0,670px); align-items: center; gap: 7% }
+.profile img { border-radius: var(--radius) }
+.profile p { margin: 18px 0; font-size: 18px }
+footer { background: var(--hero); border-top: 1px solid var(--line); padding: 68px 0 84px }
+footer h2 { font-size: clamp(48px,6vw,90px) }
+.links { margin-block: 29px 55px; flex-wrap: wrap; gap: 18px 34px }
+.links a:last-child { margin-left: auto }
+small { color: var(--secondary) }
+
+/* Workshop is a print-inspired, photo-led project feature. */
+[data-design="workshop"] :is(.al,.wordmark), [data-design="assembly"] .wordmark { display: none }
+.spoke { width: 32px; color: var(--accent) }
+[data-design="workshop"] .imprint { font: 400 19px/1.1 var(--face); letter-spacing: -.03em; text-transform: none }
+[data-design="workshop"] .resume { padding: 7px 0; border-width: 0 0 1px; border-color: var(--ink) }
+[data-design="workshop"] .hero { border: 0 }
+[data-design="workshop"] .hero::before { display: none }
+[data-design="workshop"] .intro { display: block; min-height: 0 }
+[data-design="workshop"] .identity { display: grid; grid-template-columns: 61% 1fr; align-items: center; gap: 20px; padding: clamp(48px,4.7vw,88px) 0 }
+[data-design="workshop"] :is(h1,h2,h3) { font-weight: 400 }
+[data-design="workshop"] h1 { grid-area: 1/1/3/2; font-size: clamp(84px,10.75vw,170px); line-height: .97; margin-block: 0; letter-spacing: -.065em }
+[data-design="workshop"] .role, [data-design="workshop"] .actions { display: none }
+[data-design="workshop"] .summary { grid-area: 1/2; margin: 0; color: var(--ink); font-size: clamp(18px,1.55vw,25px); line-height: 1.37; max-width: 470px; letter-spacing: -.022em }
+[data-design="workshop"] .availability { grid-area: 2/2; align-self: start }
+.showcase { position: relative; border-block: 1px solid var(--line); padding-block: 26px }
+.slides article { display: grid; grid-template-columns: 62% minmax(0,1fr); gap: 5%; min-height: min(33vw,510px) }
+.slides img { min-height: 330px; object-fit: cover; position: absolute; inset: 26px auto 26px 0; width: 62%; height: calc(100% - 52px); object-position: center 52% }
+.slides article div { grid-column: 2; padding: 28px 0 95px }
+.slides h2 { font-size: clamp(44px,4vw,68px); line-height: 1.01; margin-block: 28px 22px }
+.slides p { margin-bottom: 25px; max-width: 37ch; font-size: 17px }
+.slides a { font-weight: bold; border-bottom: 1px solid; padding-bottom: 4px }
+.pager { position: absolute; bottom: 48px; left: 67%; gap: 10px }
+.pager button { width: 46px; height: 46px; border: 1px solid var(--line); border-radius: 50%; font-size: 19px }
+.pager button:hover { border-color: var(--accent) }
+[data-design="workshop"] .project > .icon { display: none }
+[data-design="workshop"] .projects { grid-template-columns: 1fr 1fr; gap: 54px 40px }
+[data-design="workshop"] h3 { font-size: clamp(27px,2.4vw,39px) }
+
+/* Assembly uses the real drawing package and a compact project register. */
+[data-design="assembly"] .brand { color: var(--accent) }
+[data-design="assembly"] .hero::before {
+  background: linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size: 32px 32px; opacity: .45; mask-image: linear-gradient(90deg,transparent,black 64%);
+}
+[data-design="assembly"] .intro { grid-template-columns: 38% 62%; min-height: 0 }
+[data-design="assembly"] .identity { padding-block: clamp(46px,4vw,80px) }
+[data-design="assembly"] :is(h1,h2) { text-transform: uppercase; letter-spacing: -.03em }
+[data-design="assembly"] h1 { font-size: clamp(85px,8.45vw,145px); word-spacing: 0; margin: 16px 0 10px -.025em; line-height: .93 }
+[data-design="assembly"] .role { font: 400 15px/1.4 var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: .08em }
+[data-design="assembly"] .summary { max-width: 34ch; font-size: 17px; margin-block: 20px 28px }
+.drawing { padding: 36px 0 36px 6%; width: 100% }
+.drawing-stage { position: relative; width: 100%; cursor: zoom-in; height: clamp(320px,25.7vw,438px); display: grid; place-items: center }
+.drawing-stage img { width: 100%; height: 100%; object-fit: contain; position: absolute; mix-blend-mode: multiply }
+.drawing-stage img:not(:first-child) { width: 90%; mix-blend-mode: normal }
+[data-theme="dark"] .drawing-stage { background: #eff3fa }
+.drawing figcaption { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid var(--line); padding-top: 19px; margin-top: 20px; font: 13px/1.45 var(--mono) }
+.drawing a { color: var(--accent) }
+.views button { border: 1px solid var(--accent); min-height: 40px; padding: 0 14px; margin-left: -1px; background: var(--hero) }
+.views button[aria-pressed="true"] { background: var(--accent); color: var(--solid) }
+.views button:hover { text-decoration: underline }
+[data-design="assembly"] .projects { grid-template-columns: 1fr; gap: 0; counter-reset: register }
+[data-design="assembly"] .project { display: grid; grid-template-columns: 36px 130px 1fr 30px; align-items: center; gap: 24px; counter-increment: register; border-top: 1px solid var(--line); padding-block: 20px }
+[data-design="assembly"] .project::before { content: counter(register,decimal-leading-zero); font: 14px var(--mono); color: var(--accent) }
+[data-design="assembly"] .project-body { padding: 0; display: grid; grid-template-columns: 42% 1fr; gap: 6px 24px; align-items: center }
+[data-design="assembly"] .project h3 { grid-area: 1/1; align-self: end; margin: 0; font-size: 30px; letter-spacing: -.01em }
+[data-design="assembly"] .project .meta { grid-area: 2/1; align-self: start }
+[data-design="assembly"] .project p { grid-area: 1/2/3/3 }
+[data-design="assembly"] .project > .icon { position: static; color: var(--accent) }
+[data-design="assembly"] .section-head { margin-bottom: 24px }
+[data-design="assembly"] .job h3 { font: bold 22px/1.2 var(--body) }
+
+#viewer { width: fit-content; max-width: 96vw; max-height: 94dvh; padding: 0; border: 0; color: var(--ink); background: var(--paper) }
+#viewer::backdrop { background: #060d1de0 }
+#viewer form { text-align: right }
+#viewer button { padding: 11px 22px; font-weight: 700 }
+#viewer button:focus-visible { outline-offset: -5px }
+#viewer img { max-width: 96vw; width: auto; max-height: 80dvh; object-fit: contain }
+body:has(#viewer[open]) { overflow: hidden }
+
+/* The chooser belongs to the reviewer, outside the portfolio itself. */
+.picker { position: fixed; z-index: 8; bottom: max(16px,env(safe-area-inset-bottom)); right: 16px; font: 700 14px/1.4 var(--body) }
+.picker summary, .picker div { background: var(--paper); border: 1px solid color-mix(in srgb,var(--ink) 25%,var(--paper)); border-radius: 10px; box-shadow: 0 5px 24px #0002 }
+.picker summary { list-style: none; padding: 11px 15px; display: flex; align-items: center; gap: 10px }
+.picker summary::-webkit-details-marker { display: none }
+.picker .icon { color: var(--accent); font-size: 16px }
+.picker div { position: absolute; right: 0; bottom: 54px; width: 178px; padding: 6px }
+.picker button { display: block; width: 100%; text-align: left; padding: 12px 10px; border-radius: 5px }
+.picker [aria-pressed="true"] { background: var(--accent); color: var(--solid) }
+
+@media (max-width: 1100px) {
+  :root { --gutter: 4.8vw }
+  .legend { gap: 9px; margin-right: 6px }
+  .bar { gap: 14px }
+  .intro { grid-template-columns: 46% 54% }
+  .summary { max-width: 94% }
+  .actions { gap: 22px }
+  .slides article { grid-template-columns: 56% 1fr }
+  .slides img { width: 56% }
+  .pager { left: 61% }
+  .job { grid-template-columns: .8fr 1.2fr 1.4fr; gap: 22px }
+  .projects { gap: 42px 18px }
+  .drawing { padding-left: 8% }
+  .drawing figcaption { font-size: 12px }
+  .views button { padding-inline: 10px }
+  [data-design="assembly"] h1 { font-size: 8.6vw }
+  [data-design="assembly"] .actions { gap: 15px; font-size: 14px }
+}
+@media (max-width: 900px) {
+  .bar { min-height: 70px; gap: 12px; font-size: 14px }
+  .bar #menu { display: grid }
+  nav { flex-wrap: wrap; gap: 0 18px; order: 5; flex-basis: 100%; margin: 0 }
+  .bar { flex-wrap: wrap }
+  .ready nav { position: absolute; top: 100%; left: 0; right: 0; background: var(--hero); padding: 12px var(--gutter) 20px; border-bottom: 1px solid var(--line); display: none }
+  .ready nav.open { display: grid }
+  .ready nav a { padding-block: 4px; border-top: 1px solid var(--line) }
+  h1 { font-size: 8vw }
+  .summary { font-size: 16px }
+  .legend { flex-direction: column; align-items: flex-start; gap: 5px; font-size: 11px }
+  .projects { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .actions { font-size: 14px; gap: 16px }
+  .actions .primary { padding-inline: 16px; gap: 12px }
+  .job { grid-template-columns: 1fr 1.7fr }
+  .job p { grid-column: 2 }
+  .drawing figcaption { flex-direction: column }
+  [data-design="assembly"] .intro { grid-template-columns: 42% 58% }
+  [data-design="assembly"] .project { grid-template-columns: 25px 115px 1fr 24px; gap: 16px }
+  [data-design="assembly"] .project-body { display: flex; flex-direction: column; align-items: flex-start }
+  [data-design="assembly"] .project h3 { align-self: start; font-size: 25px }
+  [data-design="assembly"] .project p { display: none }
+  [data-design="workshop"] .identity { grid-template-columns: 54% 1fr }
+  [data-design="workshop"] h1 { font-size: 10vw }
+  .slides article { grid-template-columns: 51% 1fr }
+  .slides img { width: 51% }
+  .pager { left: 56% }
+  .slides article div { padding-top: 8px }
+}
+@media (max-width: 740px) {
+  :root { --gutter: clamp(20px,5.7vw,38px) }
+  .brand { gap: 9px }
+  .wordmark { font-size: 18px }
+  .al { width: 34px }
+  .bar { min-height: 65px; gap: 10px; flex-wrap: wrap }
+  .resume { gap: 7px; font-size: 13px; padding: 8px 12px }
+  #theme, #menu { min-width: 34px; font-size: 18px }
+  .intro, [data-design="assembly"] .intro { display: block; min-height: 0 }
+  .identity { padding: 43px 0 0 }
+  .availability { font-size: 12px; gap: 10px }
+  h1 { font-size: clamp(57px,17.2vw,94px); margin: 18px 0 10px -.05em }
+  .role { font-size: clamp(21px,5.4vw,29px) }
+  .summary { margin: 16px 0 22px; font-size: 16px; max-width: 440px; line-height: 1.48 }
+  .actions { gap: 24px }
+  .actions a { min-height: 44px }
+  .actions .primary { padding-inline: 17px; gap: 16px }
+  .hero::before { mask-image: linear-gradient(transparent 20%,black 70%) }
+  .air { position: relative; height: clamp(264px,70vw,410px); padding: 0 0 20px; margin-top: 4px }
+  .field { inset: 0 calc(-1 * var(--gutter)) 34px; mask-image: linear-gradient(transparent,black 20%,black 78%,transparent) }
+  .instruments { width: 100%; justify-content: center; gap: 7px; font-size: 11px }
+  .legend { margin-right: auto; font-size: 10px }
+  .spectrum { width: 105px }
+  .modes button { min-width: 46px; min-height: 32px }
+  #motion { min-height: 40px; min-width: 40px }
+  .chapter { padding-block: 41px 54px }
+  h2 { font-size: clamp(25px,6.5vw,32px) }
+  .section-head { margin-bottom: 23px; gap: 7px }
+  .section-head a { font-size: 13px }
+  .section-head .icon { margin-left: 2px }
+  .projects, [data-design="workshop"] .projects { grid-template-columns: 1fr; gap: 38px }
+  .project-body { padding-top: 18px }
+  .project p, .slides p, .job p { font-size: 15px }
+  .meta { font-size: 11px }
+  .job { display: flex; flex-direction: column; gap: 12px; padding-top: 20px }
+  .profile { display: block }
+  .profile img { width: 132px; margin-bottom: 24px }
+  .profile p { font-size: 16px }
+  footer { padding: 45px 0 94px }
+  .links { align-items: flex-start; flex-direction: column; margin-block: 22px 35px }
+  .links a:last-child { margin: 0 }
+  [data-design="workshop"] .imprint, [data-design="assembly"] .imprint { display: none }
+  [data-design="workshop"] .identity { display: flex; flex-direction: column; align-items: flex-start; padding: 36px 0 30px; gap: 17px }
+  [data-design="workshop"] h1 { order: -2; font-size: clamp(50px,17.3vw,106px) }
+  [data-design="workshop"] .summary { order: -1; font-size: 18px }
+  .slides article { display: block }
+  .showcase { padding: 18px 0 30px }
+  .slides img { width: 100%; position: static; min-height: 0; height: auto; aspect-ratio: 1.45 }
+  .slides article div { padding: 25px 0 0 }
+  .slides h2 { margin: 17px 0 14px; font-size: clamp(28px,8.2vw,37px); text-wrap: balance }
+  .slides h2 br { display: none }
+  .slides p { max-width: 46ch; margin-bottom: 33px }
+  .pager { left: auto; right: 0; bottom: 22px }
+  .pager button { width: 43px; height: 43px }
+  [data-design="assembly"] .identity { padding: 37px 0 0 }
+  [data-design="assembly"] h1 { font-size: clamp(62px,17.5vw,112px) }
+  [data-design="assembly"] .role { font-size: 13px }
+  [data-design="assembly"] .summary { margin: 16px 0 22px; font-size: 16px; max-width: 42ch }
+  [data-design="assembly"] .hero::before { mask-image: linear-gradient(transparent 20%,black 70%) }
+  .drawing { padding: 0; margin: 21px 0 27px }
+  .drawing-stage { height: clamp(160px,45vw,300px) }
+  .drawing figcaption { flex-direction: row; font-size: 11px; padding-top: 13px; margin-top: 14px; gap: 9px }
+  .views button { padding-inline: 8px }
+  .drawing a .icon { margin: 0 }
+  [data-design="assembly"] .project { grid-template-columns: 80px 1fr 17px; gap: 14px; padding-block: 19px }
+  [data-design="assembly"] .project::before { display: none }
+  [data-design="assembly"] .project h3 { font-size: 22px }
+  [data-design="assembly"] .meta { font-size: 10px; letter-spacing: 0 }
+  .ready:not(.clean) .brand { margin-right: 2px }
+  .ready:not(.clean) .wordmark { display: none }
+  .picker { position: relative; bottom: auto; right: auto; margin-right: auto }
+  .picker summary { padding: 10px 8px; font-size: 12px; gap: 6px; box-shadow: none; border-radius: 6px }
+  .picker div { bottom: auto; right: auto; left: 0; top: 48px }
+  .picker .icon { font-size: 14px }
+}
+@media (max-width: 365px) {
+  .bar { gap: 4px }
+  .resume { padding: 8px 9px; gap: 5px }
+  .actions { gap: 15px }
+  .actions a { white-space: nowrap }
+  .actions .primary { padding-inline: 12px; gap: 8px }
+  .picker summary { padding-inline: 8px }
+  .picker .icon, .wordmark { display: none }
+  .ready .bar { flex-wrap: nowrap }
+  .brand { gap: 7px }
+  .availability { font-size: 11px }
+  .legend { font-size: 9px; max-width: 115px }
+  .views button { padding-inline: 6px }
+  .drawing figcaption { font-size: 10px }
+  .section-head a { font-size: 12px }
+  .section-head h2 { font-size: 22px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important }
+}

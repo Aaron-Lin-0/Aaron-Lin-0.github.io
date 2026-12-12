@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en" data-design="flow" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Aaron Lin — Mechanical Engineering</title>
+  <script>
+    const root = document.documentElement;
+    const params = new URLSearchParams(location.search);
+    const designs = ['flow', 'workshop', 'assembly'];
+    const initial = params.get('design');
+    if (designs.includes(initial)) root.dataset.design = initial;
+    if (params.has('clean')) root.classList.add('clean');
+    function applyTheme() {
+      let theme = root.dataset.design === 'flow' ? 'dark' : 'light';
+      try {
+        const saved = localStorage.getItem('preview-' + root.dataset.design);
+        if (saved === 'dark' || saved === 'light') theme = saved;
+      } catch {}
+      root.dataset.theme = theme;
+    }
+    applyTheme();
+  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;family=DM+Mono&amp;family=DM+Sans:wght@400;700&amp;family=Fraunces&amp;family=Manrope:wght@400;700&amp;display=swap">
+  <link rel="stylesheet" href="portfolio.css">
+  <script defer src="concepts.js"></script>
+  <script defer src="airfoil.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#projects">Skip to projects</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.2 2.2m11.2 11.2 2.2 2.2m0-15.6-2.2 2.2M6.4 17.6l-2.2 2.2"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13.1A9.1 9.1 0 0 1 10.9 3 9.1 9.1 0 1 0 21 13.1Z"/></symbol>
+    <symbol id="stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 4v16m8-16v16" stroke-width="4"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></symbol>
+  </svg>
+
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Aaron Lin home">
+        <svg class="al" viewBox="0 0 56 34" fill="currentColor" aria-hidden="true">
+          <path d="M0 32 19 2h8l7 30h-8l-4.7-21L8.7 32Z"/>
+          <path d="M34 2h7l-1 23h16l-4.4 7H34Z" transform="skewX(-3)"/>
+          <path d="m10.5 32 4.4-7h7l1.6 7Z" fill="var(--accent)"/>
+        </svg>
+        <svg class="spoke workshop-only" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M20 0v40M0 20h40M5.86 5.86l28.28 28.28m0-28.28L5.86 34.14" stroke="currentColor" stroke-width="6"/>
+        </svg>
+        <span class="wordmark">Aaron Lin</span>
+        <span class="workshop-only imprint">Engineering portfolio</span>
+        <span class="assembly-only imprint">Engineering portfolio</span>
+      </a>
+      <details class="picker" hidden>
+        <summary><svg class="icon"><use href="#stack"/></svg><span>Designs</span></summary>
+        <div role="group" aria-label="Compare portfolio designs">
+          <button data-select="flow">01 &nbsp; Flow</button>
+          <button data-select="workshop">02 &nbsp; Workshop</button>
+          <button data-select="assembly">03 &nbsp; Assembly</button>
+        </div>
+      </details>
+      <nav id="navigation" aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button id="theme" aria-label="Switch color theme" title="Switch color theme" hidden>
+        <svg class="icon"><use href="#sun"/></svg>
+      </button>
+      <a class="resume" href="https://aaronlin.space/files/Aaron_Lin_resume_2026.pdf">Resume <svg class="icon"><use href="#ne"/></svg></a>
+      <button id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation" hidden>
+        <svg class="icon" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap intro">
+        <div class="identity">
+          <p class="availability"><span></span> Seeking Summer 2027 internships</p>
+          <h1>Aaron Lin</h1>
+          <p class="role">Mechanical Engineering</p>
+          <p class="summary">I’m a junior at Boston University. I design, build, and test hardware for aerospace and robotics projects.</p>
+          <div class="actions">
+            <a class="primary" href="#projects">View projects <svg class="icon down"><use href="#right"/></svg></a>
+            <a href="mailto:aarontylin@gmail.com">Email me <svg class="icon"><use href="#ne"/></svg></a>
+          </div>
+        </div>
+        <figure class="air flow-only" aria-label="Illustration of ideal flow around a Joukowski airfoil">
+          <div class="field">
+            <canvas id="flow-field" aria-hidden="true"></canvas>
+            <canvas id="tracers" aria-hidden="true"></canvas>
+            <noscript><img src="../../images/projects/nozzle/exploded.jpg" alt="Exploded CAD view of the nozzle and adapter" width="1000" height="445"></noscript>
+          </div>
+          <figcaption class="instruments" hidden>
+            <span class="legend"><span id="legend-text">Ideal flow · Relative speed</span><span class="spectrum" aria-hidden="true"></span></span>
+            <span class="modes" role="group" aria-label="Airfoil illustration">
+              <button id="flow" aria-pressed="true">Flow</button>
+              <button id="mesh" aria-pressed="false">Mesh</button>
+            </span>
+            <button id="motion" aria-label="Pause streamlines"><svg class="icon"><use href="#pause"/></svg></button>
+          </figcaption>
+        </figure>
+
+        <figure class="drawing assembly-only">
+          <button class="drawing-stage" type="button" aria-label="Enlarge current nozzle view" aria-haspopup="dialog">
+            <img width="1000" height="445" src="../../images/projects/nozzle/exploded.jpg" alt="Exploded CAD view of the nozzle flange, adapter, and six fasteners">
+            <img hidden width="2720" height="1760" src="../../images/projects/nozzle/assembly-drawing.png" alt="Nozzle and adapter assembly drawing with section and exploded views">
+            <img hidden width="1246" height="936" src="../../images/projects/nozzle/stress.jpg" alt="Pressure-only finite element stress plot of the nozzle">
+          </button>
+          <figcaption>
+            <div class="views" role="group" aria-label="Nozzle view">
+              <button aria-pressed="true">Exploded</button>
+              <button aria-pressed="false">Drawing</button>
+              <button aria-pressed="false">Stress</button>
+            </div>
+            <a href="https://aaronlin.space/projects/rocket-nozzle/">Rocket nozzle <svg class="icon"><use href="#ne"/></svg></a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap showcase workshop-only" aria-label="Featured builds">
+      <div class="slides" aria-live="polite">
+        <article>
+          <img src="../../images/projects/me360/belt-drive.jpg" width="1600" height="1200" alt="Red motor bracket and timing belt on the fishing game gantry">
+          <div>
+            <span class="meta">01 / 03 &nbsp; Electromechanical design</span>
+            <h2>Cartesian<br> fishing game</h2>
+            <p>I laid out the gantry in SolidWorks and printed seven custom mounts and brackets for our joystick-controlled fishing game.</p>
+            <a href="https://aaronlin.space/projects/me360/">View project <svg class="icon"><use href="#ne"/></svg></a>
+          </div>
+        </article>
+        <article hidden>
+          <img src="../../images/projects/me360/speed-control-cart-side-view.jpg" width="1600" height="1200" alt="Speed control cart with four red wheels and an upright bar">
+          <div>
+            <span class="meta">02 / 03 &nbsp; Controls</span>
+            <h2>Motor speed<br> control cart</h2>
+            <p>I designed the chassis. Our cart carried a bar 6 ft and 10 ft out and back in class, keeping it upright on both runs.</p>
+            <a href="https://aaronlin.space/projects/me360-speed-control/">View project <svg class="icon"><use href="#ne"/></svg></a>
+          </div>
+        </article>
+        <article hidden>
+          <img src="../../images/projects/me358-gearbox/gear-and-shaft-fit-up.jpg" width="840" height="1050" alt="Gearbox casing with two shafts fitted to the gears">
+          <div>
+            <span class="meta">03 / 03 &nbsp; Manufacturing</span>
+            <h2>Motor-driven<br> lifting gearbox</h2>
+            <p>I led the assembly design and machined both shafts for a two-gear lift that our team built and tested on the bench.</p>
+            <a href="https://aaronlin.space/projects/me358-gearbox/">View project <svg class="icon"><use href="#ne"/></svg></a>
+          </div>
+        </article>
+      </div>
+      <div class="pager">
+        <button aria-label="Previous build"><svg class="icon back"><use href="#right"/></svg></button>
+        <button aria-label="Next build"><svg class="icon"><use href="#right"/></svg></button>
+      </div>
+    </section>
+
+    <section class="wrap chapter" id="projects">
+      <div class="section-head">
+        <h2>Selected projects</h2>
+        <a href="https://aaronlin.space/projects/">All projects <svg class="icon"><use href="#ne"/></svg></a>
+      </div>
+      <div class="projects">
+        <a class="project" href="https://aaronlin.space/projects/rocket-nozzle/">
+          <div class="photo cad"><img class="assembly-only" src="../../images/projects/nozzle/stress.jpg" width="1246" height="936" alt="Pressure-only finite element stress plot of the nozzle"><img class="nozzle-cad" src="../../images/projects/nozzle/exploded.jpg" alt="Exploded view of the nozzle and adapter" width="1000" height="445"></div>
+          <div class="project-body">
+            <span class="meta">Propulsion &nbsp; / &nbsp; FEA</span>
+            <h3>Rocket nozzle</h3>
+            <p>I designed and resin-printed a nozzle, checked the pressure load with FEA, and helped the team prepare for a static fire.</p>
+          </div>
+          <svg class="icon"><use href="#ne"/></svg>
+        </a>
+        <a class="project" href="https://aaronlin.space/projects/me360/">
+          <div class="photo"><img class="workshop-only" loading="lazy" src="../../images/projects/me360/final-assembly.jpg" width="1600" height="1200" alt="Complete fishing game with its belt-driven gantry and spinning game board"><img class="belt" src="../../images/projects/me360/belt-drive.jpg" alt="Motor mount and belt drive on the fishing game gantry" width="1600" height="1200"></div>
+          <div class="project-body">
+            <span class="meta">Robotics &nbsp; / &nbsp; Mechanical design</span>
+            <h3>Cartesian fishing game</h3>
+            <p>I led the CAD layout and printed seven custom mounts and brackets for the gantry. Our team demonstrated all three rounds in class.</p>
+          </div>
+          <svg class="icon"><use href="#ne"/></svg>
+        </a>
+        <a class="project" href="https://aaronlin.space/projects/me358-gearbox/">
+          <div class="photo"><img src="../../images/projects/me358-gearbox/assembled-gearbox.jpg" alt="Machined gearbox and output shaft on the test fixture" width="1129" height="1110"></div>
+          <div class="project-body">
+            <span class="meta">Manufacturing &nbsp; / &nbsp; CAD &amp; CAM</span>
+            <h3>Motor-driven lifting gearbox</h3>
+            <p>I designed the assembly and machined both shafts for a gearbox with 18- and 24-tooth gears. Our team tested it with a 6.35 kg load.</p>
+          </div>
+          <svg class="icon"><use href="#ne"/></svg>
+        </a>
+        <a class="project" href="https://aaronlin.space/projects/argo-fairing/">
+          <div class="photo cad argo"><img loading="lazy" src="../../images/projects/argo/ansys-model.png" alt="Side view of the aft ARGO fairing geometry prepared for analysis" width="1920" height="998"></div>
+          <div class="project-body">
+            <span class="meta">Aerodynamics &nbsp; / &nbsp; In progress</span>
+            <h3>ARGO aerodynamic fairing</h3>
+            <p>I’m comparing fairing shapes for ARGO’s external plumbing and wiring at a Mach 2.81 design condition.</p>
+          </div>
+          <svg class="icon"><use href="#ne"/></svg>
+        </a>
+        <a class="project" href="https://aaronlin.space/projects/me360-speed-control/">
+          <div class="photo"><img loading="lazy" src="../../images/projects/me360/speed-control-cart-side-view.jpg" alt="Side view of the cart with printed wheels and onboard electronics" width="1600" height="1200"></div>
+          <div class="project-body">
+            <span class="meta">Controls &nbsp; / &nbsp; Prototyping</span>
+            <h3>Motor speed control cart</h3>
+            <p>I designed the chassis. Our team kept the bar upright on both the 6 ft and 10 ft out-and-back runs.</p>
+          </div>
+          <svg class="icon"><use href="#ne"/></svg>
+        </a>
+        <a class="project" href="https://aaronlin.space/projects/ek210-deskinator/">
+          <div class="photo"><img loading="lazy" src="../../images/projects/deskinator/prototype.jpg" alt="Assembled desk-cleaning robot with suction intake and sensor mounts" width="1600" height="1205"></div>
+          <div class="project-body">
+            <span class="meta">Robotics &nbsp; / &nbsp; Firmware</span>
+            <h3>The Deskinator</h3>
+            <p>I wrote the Arduino navigation firmware and helped assemble and redesign our autonomous desk-cleaning robot.</p>
+          </div>
+          <svg class="icon"><use href="#ne"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="wrap chapter" id="experience">
+      <div class="section-head">
+        <h2>Experience</h2>
+        <a href="https://aaronlin.space/cv/">Full experience <svg class="icon"><use href="#ne"/></svg></a>
+      </div>
+      <article class="job">
+        <span class="meta">Sep 2024 – Present</span>
+        <div><h3>Project Engineer</h3><a href="https://burpg.org/">BU Rocket Propulsion Group</a></div>
+        <p>I’m working on the ARGO fairing after designing a nozzle and helping integrate it for our team’s static fire.</p>
+      </article>
+      <article class="job">
+        <span class="meta">Feb – Jun 2026</span>
+        <div><h3>Mechanical Engineering Intern</h3><a href="https://www.culturon.com.au/">Culturon · Sydney, Australia</a></div>
+        <p>I ran optical emission spectroscopy experiments and wrote Python tools to identify emission lines in plasma spectra.</p>
+      </article>
+    </section>
+
+    <section class="wrap chapter profile" id="about">
+      <img loading="lazy" width="600" height="600" src="../../images/profile-headshot.jpg" alt="Aaron Lin">
+      <div>
+        <h2>About me</h2>
+        <p>I study mechanical engineering at Boston University, with a concentration in aerospace and a minor in Materials Science &amp; Engineering. I expect to graduate in May 2028.</p>
+        <p>I’m looking for a Summer 2027 internship in mechanical design, aerospace, or product development.</p>
+        <a href="https://aaronlin.space/files/Aaron_Lin_engineering_portfolio.pdf">Engineering brief (PDF) <svg class="icon"><use href="#ne"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap">
+      <h2>Get in touch</h2>
+      <div class="links">
+        <a href="mailto:aarontylin@gmail.com">aarontylin@gmail.com <svg class="icon"><use href="#ne"/></svg></a>
+        <a href="https://www.linkedin.com/in/aarontylin/">LinkedIn <svg class="icon"><use href="#ne"/></svg></a>
+        <a href="https://aaronlin.space/files/Aaron_Lin_resume_2026.pdf">Resume (PDF) <svg class="icon"><use href="#ne"/></svg></a>
+        <a href="#top">Back to top <svg class="icon up"><use href="#right"/></svg></a>
+      </div>
+      <small>Aaron Lin · Boston, MA &nbsp; / &nbsp; <a href="https://jekyllrb.com/">Jekyll</a> &amp; <a href="https://academicpages.github.io/">Academic Pages</a></small>
+    </div>
+  </footer>
+
+  <dialog aria-label="Enlarged nozzle view" id="viewer">
+    <form method="dialog"><button autofocus>Close ×</button></form>
+    <figure></figure>
+  </dialog>
+</body>
+</html>
