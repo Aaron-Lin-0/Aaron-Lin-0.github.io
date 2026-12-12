@@ -55,7 +55,7 @@ The high-strength variants carried more load but failed at lower strain. The ste
 
 For the channel-section study, we calculated the centroid and second moment of area with both square and rounded corner models. The square-corner approximation produced **87,141 mm⁴**, 3.25% above the rounded-corner value of **84,395 mm⁴**.
 
-At the largest applied load, the strain gauge measured **71.44 µε** and the curvature calculation predicted **72.63 µε**, a 1.63% difference. The result supported the plane-sections relationship within the accuracy of the geometry and instrumentation.
+At the largest applied load, the strain gauge measured **71.44 µε**. The curvature calculation predicted **72.63 µε**, a 1.63% difference. The result supported the plane-sections relationship within the accuracy of the geometry and instrumentation.
 
 {% include project-figure.html src="/images/projects/civl2201/strain-comparison.png" alt="Measured strain plotted against strain calculated from curvature for a steel channel" width="1800" height="1602" caption="Measured and curvature-derived strain remained close across the applied load range." %}
 
@@ -73,4 +73,4 @@ The material tests supplied the stress-strain behavior used in the beam studies.
 
 ## My contribution
 
-The laboratory measurements were gathered with classmates. I used the shared measurements in my course calculations and reports; the bending-channel documentation also includes work prepared by lab partners. I present the measurements and conclusions as team evidence rather than claiming sole ownership.
+The laboratory measurements were gathered with classmates. I used the shared measurements in my course calculations and reports. Lab partners also contributed to the bending-channel documentation. I present the measurements and conclusions as team evidence rather than claiming sole ownership.

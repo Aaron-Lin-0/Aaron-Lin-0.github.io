@@ -32,15 +32,15 @@ tools: SolidWorks · Part modeling · Assemblies · Drawings · Motion studies
 
 ## Scope
 
-This collection includes in-class exercises and homework from ME357. I recreated mechanical parts and assemblies in SolidWorks from instructor-provided engineering drawings. The models and drawings demonstrate CAD fluency; the underlying designs were supplied by the course.
+This collection includes in-class exercises and homework from ME357. I recreated mechanical parts and assemblies in SolidWorks from instructor-provided engineering drawings. I used the supplied designs to practice modeling and preparing drawings.
 
-The course work included:
+The coursework covered these SolidWorks tasks.
 
-- parametric part models built from dimensioned drawings;
-- assemblies with standard fasteners and purchased components;
-- section and exploded views;
-- drawing sheets with dimensions and bills of materials; and
-- basic motion studies for mechanisms and assemblies.
+- Parametric part models built from dimensioned drawings
+- Assemblies with standard fasteners and purchased components
+- Section and exploded views
+- Drawing sheets with dimensions and bills of materials
+- Basic motion studies for mechanisms and assemblies
 
 ## Modeling workflow
 
@@ -90,7 +90,7 @@ The gearbox coursework used supplied components. These stills from the assembly 
 
 ## Part models and drawings
 
-These drawings pair modeled geometry with dimensions, sections, and detail views. Each part follows an instructor-provided exercise; the images document my modeling and drawing work.
+These drawings pair modeled geometry with dimensions, sections, and detail views. I modeled each part from an instructor-provided exercise. The images document my modeling and drawing work.
 
 {% include project-figure.html src="/images/projects/me357/cam-drawing.png" alt="Cam part drawing with a shaded yellow model, dimensioned orthographic views, and a longitudinal section" width="1800" height="1391" caption="Cam model with dimensioned views and a section through the internal geometry." %}
 

@@ -26,12 +26,12 @@ card_image: /images/projects/me360/speed-control-loaded-cart.jpg
 card_alt: Four-wheel cart with the bar upright on its baseplate and the controller beside it
 card_image_width: 1440
 card_image_height: 1056
-hero_image: /images/projects/me360/speed-control-loaded-cart.jpg
-hero_alt: Overhead close-up of the cart showing the bar upright on the baseplate, red wheels, controller, and wiring
-hero_width: 1440
-hero_height: 1056
-hero_caption: The cart at the end of the 10 ft practice run, with the bar upright on the baseplate.
 ---
+
+<div class="project-photo-pair">
+{% include project-figure.html src="/images/projects/me360/speed-control-cart-cad-isometric.png" alt="SolidWorks isometric view of the cart with the bar upright on the baseplate" width="680" height="510" caption="SolidWorks model with the 12-inch bar resting on its 1-inch-square base." %}
+{% include project-figure.html src="/images/projects/me360/speed-control-loaded-cart.jpg" alt="Overhead view of the built cart with the bar standing beside the controller" width="1440" height="1056" caption="The built cart at the final stop of the 10 ft practice run." %}
+</div>
 
 [Review the requirements](#requirements-and-verification)
 
@@ -83,12 +83,7 @@ We also completed 5 ft and 7 ft practice runs with the bar upright.
 I modeled the platform, axle mounts, axles, motor, and component layout as a SolidWorks assembly. The laser-cut platform carries the drivetrain and electronics and provides the flat surface for the upright bar.
 
 <div class="project-photo-pair">
-{% include project-figure.html src="/images/projects/me360/speed-control-cart-cad-isometric.png" alt="SolidWorks isometric view of the cart with the bar upright on the baseplate" width="680" height="510" caption="SolidWorks assembly with the bar in place." %}
 {% include project-figure.html src="/images/projects/me360/speed-control-cart-cad-underside.png" alt="SolidWorks bottom view showing the four axle mounts and the motor and axle pulleys" width="900" height="675" caption="Underside showing the axle mounts and timing pulleys." %}
-</div>
-
-<div class="project-photo-pair">
-{% include project-figure.html src="/images/projects/me360/speed-control-cart-side-view.jpg" alt="Side view of the red printed wheels, laser-cut baseplate, driver heatsink, and encoder wiring" width="1600" height="1200" caption="The red printed wheels sit on either side of the plywood baseplate." %}
 {% include project-figure.html src="/images/projects/me360/speed-control-cart-overhead-view.jpg" alt="Overhead view of the laser-cut platform with the Arduino Uno, motor driver, wiring, and four red wheels" width="1600" height="1200" caption="The Arduino Uno and motor driver sit beside the bar on the baseplate." %}
 </div>
 
@@ -96,18 +91,18 @@ We laser-cut the plywood baseplate. During a December 8 tuning run, the bar fell
 
 <div class="video-grid">
   <figure>
-    <video controls loading="lazy" width="960" height="540" preload="none" playsinline aria-label="Laser cutting the cart baseplate" poster="{{ '/images/projects/me360/speed-control-laser-cutting-poster.jpg' | relative_url }}">
-      <source src="{{ '/files/me360-speed-control-laser-cutting.mp4' | relative_url }}" type="video/mp4">
-      <a href="{{ '/files/me360-speed-control-laser-cutting.mp4' | relative_url }}" download>Download the fabrication clip</a>.
-    </video>
-    <figcaption>Laser cutting the baseplate · Silent. <a href="{{ '/files/me360-speed-control-laser-cutting.mp4' | relative_url }}" download>Download the fabrication clip</a>.</figcaption>
-  </figure>
-  <figure>
     <video controls loading="lazy" width="960" height="540" preload="none" playsinline aria-label="Tuning run in which the bar falls" poster="{{ '/images/projects/me360/speed-control-tuning-tip-poster.jpg' | relative_url }}">
       <source src="{{ '/files/me360-speed-control-tuning-tip.mp4' | relative_url }}" type="video/mp4">
       <a href="{{ '/files/me360-speed-control-tuning-tip.mp4' | relative_url }}" download>Download the tuning clip</a>.
     </video>
     <figcaption>December 8 tuning run · Silent. The bar falls near a tape marker. <a href="{{ '/files/me360-speed-control-tuning-tip.mp4' | relative_url }}" download>Download the tuning clip</a>.</figcaption>
+  </figure>
+  <figure>
+    <video controls loading="lazy" width="960" height="540" preload="none" playsinline aria-label="Laser cutting the cart baseplate" poster="{{ '/images/projects/me360/speed-control-laser-cutting-poster.jpg' | relative_url }}">
+      <source src="{{ '/files/me360-speed-control-laser-cutting.mp4' | relative_url }}" type="video/mp4">
+      <a href="{{ '/files/me360-speed-control-laser-cutting.mp4' | relative_url }}" download>Download the fabrication clip</a>.
+    </video>
+    <figcaption>Laser cutting the baseplate · Silent. <a href="{{ '/files/me360-speed-control-laser-cutting.mp4' | relative_url }}" download>Download the fabrication clip</a>.</figcaption>
   </figure>
 </div>
 
