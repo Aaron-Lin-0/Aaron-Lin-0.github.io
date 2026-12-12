@@ -37,6 +37,7 @@ resume-source/
 
 # Local portfolio verification artifacts
 output/
+outputs/
 tmp/
 .jekyll-cache/
 .impeccable/

@@ -205,7 +205,7 @@ ARGO's card crops the fairing geometry prepared for ANSYS analysis around the le
 
 ### Engineering Media and Tables
 
-Hero and body images link directly to their originals in the same tab. Hero captions include an explicit “Open full-size image” link. Use the shared `project-image-link` class to omit the text-link arrow from image links while retaining it on ordinary text links. Keep intrinsic dimensions, descriptive alt text, light mattes, and existing image transitions.
+Hero and body images open in a modal viewer when JavaScript is available. Click or tap the dark backdrop, press Escape, or use the Close button to return to the page. The links still point directly to the originals. Use the shared `project-image-link` class to omit the text-link arrow from image links while retaining it on ordinary text links. Keep intrinsic dimensions, descriptive alt text, light mattes, and existing image transitions.
 
 All engineering tables use labeled, keyboard-focusable `project-table-region` wrappers. At 700px and below, show “Swipe to view all columns,” allow horizontal scrolling within the wrapper, and retain a 36rem minimum table width. Cells wrap at spaces without breaking words into single characters; numeric alignment stays intact. The page itself must not scroll horizontally.
 

@@ -39,13 +39,16 @@ hero_caption: The gearbox bolts to the supplied motor fixture and winds the lift
 
 The jug starts on the floor. At **0:29** it hangs clear of the floor.
 
-<figure class="video-feature video-feature--portrait">
+<div class="project-photo-pair">
+<figure class="project-figure video-feature video-feature--portrait">
   <video controls loading="lazy" width="580" height="1280" preload="none" playsinline aria-label="Gearbox bench test with a 6.35 kg jug" poster="{{ '/images/projects/me358-gearbox/bench-test-poster.jpg' | relative_url }}">
     <source src="{{ '/files/me358-gearbox-demonstration.mp4' | relative_url }}" type="video/mp4">
     <a href="{{ '/files/me358-gearbox-demonstration.mp4' | relative_url }}" download>Download the gearbox demonstration</a>.
   </video>
   <figcaption>6.35 kg bench test · 0:30 · Silent. <a href="{{ '/files/me358-gearbox-demonstration.mp4' | relative_url }}" download>Download the recording</a>.</figcaption>
 </figure>
+{% include project-figure.html src="/images/projects/me358-gearbox/bench-lift-end.jpg" alt="Jug marked 14 pounds and 6.35 kilograms hanging from a carabiner above the shop floor" width="960" height="720" caption="The jug hanging at the end of the recorded run (0:29)." %}
+</div>
 
 ## Design requirements
 {: #requirements-and-verification }
@@ -59,8 +62,32 @@ I built the SolidWorks assembly around the supplied motor fixture and gear selec
 I designed the gear pockets at 0.85 and 1.10 inches in diameter so the gears could turn without rubbing the casing. The first fixture differed from its CAD model. The mounting pins lined up, but the input shaft missed the motor coupler. The assembly fit a second fixture.
 
 <div class="project-photo-pair">
+<figure class="project-figure">
+  <a class="project-image-link" href="{{ '/images/projects/me358-gearbox/bracket-face.jpg' | relative_url }}">
+    <svg viewBox="0 0 592 740" width="100%" style="display:block;height:auto" role="img" aria-labelledby="fixture-label">
+      <title id="fixture-label">Motor bracket with the casing removed. Labels identify the upper-right and lower-left locating pins and the motor shaft near the center of the circular recess.</title>
+      <image href="{{ '/images/projects/me358-gearbox/bracket-face.jpg' | relative_url }}" width="592" height="740" />
+      <g fill="none" stroke="white" stroke-width="6">
+        <path d="M445 53 L528 100 M164 220 L292 224 M190 595 L139 644" />
+      </g>
+      <g fill="none" stroke="#24201d" stroke-width="2">
+        <path d="M445 53 L528 100 M164 220 L292 224 M190 595 L139 644" />
+      </g>
+      <g fill="#24201d">
+        <rect x="289" y="30" width="160" height="40" rx="4" />
+        <rect x="9" y="198" width="158" height="40" rx="4" />
+        <rect x="183" y="568" width="160" height="40" rx="4" />
+      </g>
+      <g fill="white" font-family="Arial, sans-serif" font-size="26" text-anchor="middle">
+        <text x="369" y="59">Locating pin</text>
+        <text x="88" y="227">Motor shaft</text>
+        <text x="263" y="597">Locating pin</text>
+      </g>
+    </svg>
+  </a>
+  <figcaption>The pins locate the casing. Its input shaft also has to line up with the motor coupler.</figcaption>
+</figure>
 {% include project-figure.html src="/images/projects/me358-gearbox/assembly-side.jpg" alt="Assembled gearbox from above, with the motor at left, white casing in the middle, and acrylic cover and spool at right" width="640" height="800" caption="Installed assembly, from motor to spool." %}
-{% include project-figure.html src="/images/projects/me358-gearbox/bracket-face.jpg" alt="Exposed motor bracket face with the motor shaft and two mounting pins at opposite corners" width="592" height="740" caption="Motor bracket with the casing removed. The mounting pins are at the upper right and lower left." %}
 </div>
 
 ## Gear selection
@@ -105,11 +132,8 @@ I exported the acrylic cover profile from SolidWorks and modeled the pulley for 
 
 In the recorded run, we lifted a jug marked 6.35 kg. I estimate the jug rose about **28 cm at 2.3 cm/s** over the 12-second segment from 0:08 to 0:20.
 
-The cord slipped when we tried to hold it with a knot, so we switched to double-sided tape. The tape held through the lift, but it also thickened the surface the first wraps sit on. I measured **0.400 inches (10.16 mm)** across the tape. With an assumed 1 mm cord, the first wrap brings the modeled torque for a 7 kg lift to **3.52 kgf·cm**, close to the motor’s **3.50 kgf·cm** rating. Stacked wraps increase the effective diameter and the torque needed to lift the same load. We saw intermittent stalling during testing. Friction, alignment, and starting torque could also have contributed.
-
-<div class="project-photo-pair">
-{% include project-figure.html src="/images/projects/me358-gearbox/bench-lift-end.jpg" alt="Jug marked 14 pounds and 6.35 kilograms hanging from a carabiner above the shop floor" width="960" height="720" caption="The jug hanging at the end of the recorded run (0:29)." %}
 {% include project-figure.html src="/images/projects/me358-gearbox/wound-spool.jpg" alt="Close-up of the output shaft with wound line and a knot next to the black spool flange" width="800" height="600" caption="The knot and cord wraps added to the winding diameter at the output shaft." %}
-</div>
+
+The cord slipped when we tried to hold it with a knot, so we switched to double-sided tape. The tape held through the lift, but it also thickened the surface the first wraps sit on. I measured **0.400 inches (10.16 mm)** across the tape. With an assumed 1 mm cord, the first wrap brings the modeled torque for a 7 kg lift to **3.52 kgf·cm**, close to the motor’s **3.50 kgf·cm** rating. Stacked wraps increase the effective diameter and the torque needed to lift the same load. We saw intermittent stalling during testing. Friction, alignment, and starting torque could also have contributed.
 
 Next time I’d measure the supplied fixture before designing around it. I’d size the winding surface for the largest effective diameter over the full lift, then compare gear ratios at that diameter. A marked 2 ft test could track lift distance, elapsed time, and motor speed under load.

@@ -155,6 +155,40 @@ function initProjectToc() {
   }
 }
 
+function initProjectImageViewer() {
+  const viewer = document.querySelector('.project-image-viewer');
+  if (!viewer || typeof viewer.showModal !== 'function') return;
+
+  const image = new Image();
+  viewer.closest('main').querySelectorAll('.project-image-link, .project-hero__full-size').forEach(link => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+      event.preventDefault();
+      image.alt = link.closest('figure').querySelector('img')?.alt || link.querySelector('title')?.textContent || 'Project image';
+      image.src = link.href;
+      viewer.append(image);
+      link.focus({ preventScroll: true });
+      viewer.showModal();
+    });
+  });
+
+  // Browsers without closedby still dismiss on a press and release on the backdrop.
+  if (!('closedBy' in viewer)) {
+    const onBackdrop = event => {
+      if (event.target !== viewer || event.button !== 0) return false;
+      const { left, right, top, bottom } = viewer.getBoundingClientRect();
+      return event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom;
+    };
+    let pressedOutside = false;
+    viewer.addEventListener('pointerdown', event => { pressedOutside = onBackdrop(event); });
+    viewer.addEventListener('click', event => {
+      if (pressedOutside && onBackdrop(event)) viewer.close();
+    });
+  }
+}
+
 function initVideoQuality() {
   document.querySelectorAll('[data-video-quality-grid]').forEach(grid => {
     grid.querySelectorAll('[data-video-quality]').forEach(figure => {
@@ -210,6 +244,7 @@ $(document).ready(function () {
   // Add progressive navigation for longer project case studies
   initProjectToc();
   initVideoQuality();
+  initProjectImageViewer();
 
   // Preserve the existing footer spacing after viewport changes.
   var bumpIt = function () {

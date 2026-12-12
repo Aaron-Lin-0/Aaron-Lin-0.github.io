@@ -34,7 +34,7 @@ tools: ANSYS Fluent · OpenRocket · Supersonic flow
 
 ARGO routes a downcomer and wiring along the outside of the rocket, which creates aerodynamic, thermal, and packaging challenges. I am helping evaluate a fairing that protects those components while limiting drag.
 
-I am analyzing the vehicle at a **Mach 2.81 design condition** with ANSYS Fluent, OpenRocket, and first-principles calculations. The team completed its Conceptual Design Review on September 3, 2026 and is now preparing for Preliminary Design Review.
+I am analyzing the vehicle at a **Mach 2.81 design condition** with ANSYS Fluent, OpenRocket, and first-principles calculations. The team completed its Conceptual Design Review on September 3, 2026, and is now preparing for its Preliminary Design Review.
 
 ## Approach
 

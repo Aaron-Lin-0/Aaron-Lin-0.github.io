@@ -7,7 +7,7 @@ author_profile: false
 utility_page: true
 ---
 
-I'm seeking a **Summer 2027 internship** in mechanical design, aerospace, or product development. Email is the best way to reach me about a role or discuss my project work.
+I'm seeking a **Summer 2027 internship** in mechanical design, aerospace, or product development. Email is the best way to reach me about a role or to discuss my project work.
 
 - **Email:** [{{ site.author.email }}](mailto:{{ site.author.email }})
 - **LinkedIn:** [Aaron Lin](https://www.linkedin.com/in/{{ site.author.linkedin }}/)

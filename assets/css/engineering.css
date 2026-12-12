@@ -211,6 +211,44 @@ html[data-theme="dark"] #theme-toggle .theme-icon-moon { display: block; }
 .engineering-project .engineering-content > h2::before { content: "•"; margin-right: .65em; }
 .engineering-site .project-figure { display: block; margin: clamp(2.5rem, 6vw, 4.5rem) 0; }
 .engineering-site .project-image-link { display: block; width: 100%; }
+.engineering-site .project-image-viewer {
+  max-inline-size: none;
+  max-block-size: none;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: transparent;
+  overscroll-behavior: contain;
+}
+.engineering-site .project-image-viewer:not([open]) { display: none; }
+.engineering-site .project-image-viewer::backdrop { background: rgb(0 0 0 / 94%); }
+.engineering-site .project-image-viewer img {
+  display: block;
+  max-inline-size: calc(100vw - 2rem);
+  max-block-size: calc(100vh - 7rem);
+  max-block-size: calc(100dvh - 7rem);
+  background: var(--image-matte);
+}
+.engineering-site .project-image-viewer form {
+  position: absolute;
+  inset-block-end: calc(100% + .5rem);
+  inset-inline-end: 0;
+  margin: 0;
+}
+.engineering-site .project-image-viewer button {
+  min-block-size: 44px;
+  padding: .35rem .75rem;
+  border: 1px solid #938d83;
+  border-radius: 4px;
+  background: #1c1b19;
+  color: #f4f1ea;
+  font: inherit;
+  cursor: pointer;
+}
+.engineering-site .project-image-viewer button:focus-visible {
+  outline: 2px solid #f4f1ea;
+  outline-offset: 3px;
+}
 .engineering-site .project-figure img { display: block; width: 100%; max-height: 760px; object-fit: contain; background: var(--image-matte); }
 .engineering-site .project-photo-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin: clamp(2.5rem, 6vw, 4.5rem) 0; }
 .engineering-site .project-photo-pair .project-figure { min-width: 0; margin: 0; }

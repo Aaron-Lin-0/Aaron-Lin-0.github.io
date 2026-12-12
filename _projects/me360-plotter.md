@@ -15,9 +15,9 @@ card_category: Electromechanical prototyping
 status: Completed
 project_group: engineering
 excerpt: Our team developed a single lead-screw stage into a two-axis plotter and used G-code to test coordinated motion and pen actuation.
-result: Produced recognizable square and circular traces; accuracy and repeatability were not measured
+result: The plotter drew recognizable square and circular traces. Accuracy and repeatability were not measured.
 tldr_role: Team member
-tldr_contribution: Built and tested as a team; I connected my computer to the motor controller and sent the test G-code through Repetier-Host.
+tldr_contribution: We built and tested the plotter as a team. I connected my computer to the motor controller and sent the test G-code through Repetier-Host.
 tools: Stepper motors · Lead screws · G-code · Repetier-Host · Foam-board prototyping
 card_image: /images/projects/me360/axis-prototype.jpg
 card_alt: Single-axis plotter prototype with a stepper motor, lead screw, carriage, and controller
@@ -32,15 +32,15 @@ hero_caption: The completed exercise combined two perpendicular linear stages wi
 
 ## Objective
 
-This in-class exercise established the basic mechanical and control sequence for Cartesian motion. The team first tested one linear axis, then crossed two stages, added a motorized pen lift, and commanded square and circular paths.
+This in-class exercise established the basic mechanical and control sequence for Cartesian motion. The team first tested one linear axis, then set two stages at right angles, added a motorized pen lift, and commanded square and circular paths.
 
-The exercise became an early motion study for the later [2.5-DOF fishing game]({{ '/projects/me360/' | relative_url }}), but the two systems use different mechanical layouts. This plotter used lead screws and temporary foam-board structure; the fishing game moved to belts, aluminum extrusion, and printed housings.
+The exercise became an early motion study for the later [2.5-DOF fishing game]({{ '/projects/me360/' | relative_url }}), but the two systems use different mechanical layouts. The plotter used lead screws and temporary foam-board supports. The fishing game used belts, aluminum extrusion, and printed housings.
 
 ## First linear stage
 
 The first prototype isolated one axis so the motor, coupler, lead screw, bearing support, and carriage could be checked together. A rigid base located the motor and screw while a foam-board carriage translated along the axis.
 
-{% include project-figure.html src="/images/projects/me360/axis-prototype.jpg" alt="Single-axis prototype with a stepper motor coupled to a lead screw that moves a foam-board carriage" width="1600" height="1040" caption="The first bench prototype isolated the drive train and carriage before the second axis was added." %}
+{% include project-figure.html src="/images/projects/me360/axis-prototype.jpg" alt="Single-axis prototype with a stepper motor coupled to a lead screw that moves a foam-board carriage" width="1600" height="1040" caption="The first bench prototype isolated the drivetrain and carriage before the second axis was added." %}
 
 This stage reduced integration risk: the team could confirm rotation direction, travel, support alignment, and basic carriage movement before carrying the first stage on a second axis.
 
@@ -48,7 +48,7 @@ This stage reduced integration risk: the team could confirm rotation direction, 
 
 The next build mounted two lead-screw stages at right angles and added a motorized marker carriage. Foam board, tape, and simple brackets kept iteration fast. These parts were prototype tooling rather than the structure intended for the later course project.
 
-{% include project-figure.html src="/images/projects/me360/assembled-prototype.jpg" alt="Assembled pen plotter with two perpendicular lead-screw stages and a motorized marker carriage" width="1200" height="1600" caption="Two perpendicular stages created X-Y travel; a third actuator raised and lowered the marker." %}
+{% include project-figure.html src="/images/projects/me360/assembled-prototype.jpg" alt="Assembled pen plotter with two perpendicular lead-screw stages and a motorized marker carriage" width="1200" height="1600" caption="Two perpendicular stages moved the marker in X and Y. A third actuator raised and lowered it." %}
 
 ## Motion commands
 

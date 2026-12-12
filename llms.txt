@@ -7,7 +7,7 @@ sitemap: false
 
 > Aaron Lin is a Boston University mechanical engineering student with an aerospace concentration and a Materials Science & Engineering minor, seeking Summer 2027 internships in mechanical design, aerospace, or product development. Expected graduation: May 2028.
 
-This portfolio is Aaron's first-party account of his engineering experience and project work. It includes CAD, analysis, fabrication, integration, and test evidence. Project pages distinguish individual contributions from team outcomes and state analysis assumptions and limitations. ARGO remains in progress; its current milestones are not completed project outcomes.
+This portfolio is Aaron's first-party account of his engineering experience and project work. It includes CAD, analysis, fabrication, integration, and test evidence. Project pages distinguish individual contributions from team outcomes and state analysis assumptions and limitations. ARGO remains in progress. The current milestones document the team’s progress.
 
 ## Candidate background
 
@@ -26,10 +26,11 @@ The following skills are also listed on the [portfolio]({{ '/#skills' | absolute
 ## Engineering evidence
 
 - [Project index]({{ '/projects/' | absolute_url }}): Current and completed work with links to detailed case studies.
-- [Rocket nozzle]({{ '/projects/rocket-nozzle/' | absolute_url }}): Completed resin nozzle design and fabrication, 7.87 lbf (35.0 N) of calculated thrust under optimal conditions, pressure-only simulation, and team static-fire integration.
+- [Rocket nozzle]({{ '/projects/rocket-nozzle/' | absolute_url }}): Completed resin nozzle design and fabrication, 7.87 lbf (35.0 N) of calculated thrust under optimal conditions, pressure-only simulation, and team static-fire integration. The case study covers CAD interfaces, manufacturing tradeoffs, CDR feedback on plot scales, and the instrumentation-calibration gap.
 - [The Deskinator]({{ '/projects/ek210-deskinator/' | absolute_url }}): Aaron wrote the Arduino C++ navigation firmware and helped troubleshoot suction. The team upgraded from 6 V motors to 12 V, 300 RPM motors. The robot collected 72 of 95 rice grains (76%) in a hand-held suction test, and the team placed in the top four of about 20 groups. The case study includes sensor bench tests, fabrication, firmware, and power and parts budgets.
 - [ARGO aerodynamic fairing]({{ '/projects/argo-fairing/' | absolute_url }}): In-progress aerodynamic concept comparison using ANSYS Fluent and OpenRocket.
+- [Motor-driven lifting gearbox]({{ '/projects/me358-gearbox/' | absolute_url }}): Aaron led the SolidWorks assembly design and machined both shafts. The team lifted a 6.35 kg jug in a recorded bench test. Estimated lifting speed was 2.3 cm/s over a 12-second segment, and total travel is unverified.
 - [ME360 Cartesian fishing game]({{ '/projects/me360/' | absolute_url }}): Aaron led SolidWorks design for the belt-driven gantry and modeled and 3D-printed seven custom mounts and brackets. A hand-guided test recorded three magnetic pickups and releases. The team demonstrated all three rounds in class.
 - [ME360 motor speed control cart]({{ '/projects/me360-speed-control/' | absolute_url }}): Aaron designed the chassis in SolidWorks. The team completed 6 ft and 10 ft one-way classroom trials, returning with a freestanding 12-inch bar upright. The page includes practice footage and the theoretical tipping threshold. The official competition time remains unverified.
-- [ME360 Cartesian pen plotter]({{ '/projects/me360-plotter/' | absolute_url }}): The team developed a single lead-screw stage into a two-axis plotter and produced recognizable square and circular traces using G-code; accuracy and repeatability were not measured.
+- [ME360 Cartesian pen plotter]({{ '/projects/me360-plotter/' | absolute_url }}): The team developed a single lead-screw stage into a two-axis plotter and used G-code to produce recognizable square and circular traces. Accuracy and repeatability were not measured.
 - [Engineering brief (PDF)]({{ '/files/Aaron_Lin_engineering_portfolio.pdf' | absolute_url }}): Selected project summaries and engineering artifacts.

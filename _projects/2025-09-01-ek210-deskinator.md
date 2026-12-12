@@ -32,7 +32,7 @@ tools: Arduino C++ · Sensors · CAD · Prototype testing
 
 ## Objective
 
-Our EK210 team set out to build a robot that could clean a 4 ft × 4 ft desk within two minutes while avoiding its edges. I wrote the Arduino C++ firmware for S-curve pathing, IR-triggered edge avoidance, and gesture activation. I also helped assemble the robot and troubleshoot suction with teammates.
+Our EK210 team set out to build a robot that could clean a 4 ft × 4 ft desk within two minutes while avoiding its edges. I wrote the Arduino C++ firmware for S-curve paths, IR-triggered edge avoidance, and gesture activation. I also helped assemble the robot and troubleshoot suction with teammates.
 
 The assignment called for a custom-built cleaning mechanism and a mobile platform. Our targets included removing more than half the debris, operating without intervention, and signaling completion with an LED and buzzer. Safe movement and cleaning effectiveness led the team's ranked objectives, followed by debris collection, compact size, battery life, maintenance, and cost.
 
@@ -63,13 +63,13 @@ The motor and fan changes were coupled. The 12 V battery increased the load carr
 
 The firmware initializes the motor pins, encoder interrupts, and gesture sensor, then waits for a recognized directional gesture. A successful start sets the routine timer, enables the motor driver and LED, and sounds the buzzer.
 
-In the main loop, it checks elapsed time and reads the left, front, and right edge sensors before issuing a motion command. An edge detection stops both motors before a pivot. The front and left branches turn right, and the right branch turns left. Each pivot resets the encoder counts and runs one wheel until its target count is reached. The routine stops the motors and fan after two minutes and signals completion with a longer beep.
+In the main loop, it checks elapsed time and reads the left, front, and right edge sensors before issuing a motion command. When a sensor detects an edge, the firmware stops both motors before commanding a pivot. The front and left branches turn right, and the right branch turns left. Each pivot resets the encoder counts and runs one wheel until its target count is reached. The routine stops the motors and fan after two minutes and signals completion with a longer beep.
 
 {% include project-figure.html src="/images/projects/deskinator/firmware-flow.png" alt="Flowchart of the robot firmware from gesture initialization through edge detection, pivot turns, and timed shutdown" width="1435" height="2048" caption="Firmware flow from the final submission. The three edge-sensor branches stop the drive before selecting an encoder-controlled pivot." %}
 
 ## Sensor testing
 
-The team tested the IR proximity sensor against an object at fixed distances and tested the gesture sensor with slow up/down and left/right hand swipes. Each listed distance used ten attempts. The results below reproduce Tables 5 and 6 of the final report. A dash marks an untested distance for that sensor.
+The team tested the IR proximity sensor against an object at fixed distances and tested the gesture sensor with slow hand swipes up, down, left, and right. The team made ten attempts at each distance tested. The results below reproduce Tables 5 and 6 of the final report. A dash marks an untested distance for that sensor.
 
 <p class="project-table-hint" aria-hidden="true">Swipe to view all columns</p>
 <div class="project-table-region" role="region" aria-label="Deskinator sensor bench-test results" tabindex="0" markdown="1">
