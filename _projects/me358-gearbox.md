@@ -9,8 +9,8 @@ kicker: Mechanical design · Completed
 context: "Boston University · ME359: Introduction to CAD/CAM · Fall 2026"
 summary: >-
   I modeled the gearbox and machined both shafts for a 7 kg design load. In the bench test, we lifted a jug marked 6.35 kg.
-  <a href="#objective-and-demonstration">Watch the 30-second bench test</a>.
-feature_order: 12
+  <span class="test-links"><a href="#objective-and-demonstration">Watch the 30-second bench test</a> <a href="#requirements-and-verification">Requirements</a></span>
+feature_order: -1
 sort_date: "2026-12-02"
 card_title: Motor-driven lifting gearbox
 card_category: Mechanical design
@@ -32,8 +32,6 @@ hero_height: 1110
 hero_fit: intrinsic
 hero_caption: The gearbox bolts to the supplied motor fixture and winds the lifting line on a printed spool.
 ---
-
-[Review the requirements](#requirements-and-verification)
 
 ## Objective and demonstration
 
@@ -66,6 +64,12 @@ I designed the gear pockets at 0.85 and 1.10 inches in diameter so the gears cou
 ## Gear selection
 {: #gear-selection-and-winding-radius }
 
+<div class="reduction-detail" markdown="1">
+{% include project-figure.html src="/images/projects/me358-gearbox/gear-and-shaft-fit-up.jpg" alt="Two meshing gears and the protruding output shaft in the white casing during fabrication" width="840" height="1050" caption="The exposed gear pair and output shaft before we installed the cover and spool." %}
+
+For every four turns of the **18-tooth input gear**, the **24-tooth output gear** turns three times. At a nominal 100 rpm, that gives 75 rpm at the spool. The larger 36-tooth and 48-tooth gears give the same reduction but double the shaft spacing.
+</div>
+
 At steady lift, the 7 kg design load puts about **68.6 N** of tension on the line. At the assumed single-layer winding radius of 0.185 inches, that requires **0.323 N·m (3.29 kgf·cm)** at the output shaft. For the 24-tooth gear, that corresponds to about **25.4 N** of tangential tooth force and **9.3 N** of separating force at a 20° pressure angle. The gear comparison uses the motor’s nominal 100 rpm and adds 20% to the calculated motor torque.
 
 <p class="project-table-hint" aria-hidden="true">Swipe to view all columns</p>
@@ -81,7 +85,7 @@ At steady lift, the 7 kg design load puts about **68.6 N** of tension on the lin
 
 </div>
 
-We chose the small gears first and sized the winding end of the output shaft around that ratio. The 36-to-48 pair also gives **75 rpm** and needs twice the shaft spacing. At the assumed winding radius, the smaller pair leaves **0.54 kgf·cm** of torque margin and gives a calculated lift speed of **3.69 cm/s**. The SolidWorks motion study returned **3.70 cm/s** with the motor speed fixed at 100 rpm.
+We chose the small gears first and sized the winding end of the output shaft around that ratio. At the assumed winding radius, the smaller pair leaves **0.54 kgf·cm** of torque margin and gives a calculated lift speed of **3.69 cm/s**. The SolidWorks motion study returned **3.70 cm/s** with the motor speed fixed at 100 rpm.
 
 ## Fabrication
 
@@ -96,14 +100,13 @@ I turned both shafts on the CNC lathe and cut the D-flats on a manual mill. We h
 
 I exported the acrylic cover profile from SolidWorks and modeled the pulley for printing at BU’s Engineering Product Innovation Center (EPIC). We checked the fit of the gears and shafts in the casing before installing the laser-cut cover and 3D-printed pulley.
 
-<div class="project-photo-pair">
-{% include project-figure.html src="/images/projects/me358-gearbox/gear-and-shaft-fit-up.jpg" alt="Two meshing gears and the protruding output shaft in the white casing during fabrication" width="840" height="1050" caption="Gear and shaft fit-up before installing the cover and spool." %}
+<div class="single-photo">
 {% include project-figure.html src="/images/projects/me358-gearbox/acrylic-cover-laser-cutting.jpg" alt="Laser cutter head cutting the acrylic cover on a honeycomb bed" width="840" height="1050" caption="Laser cutting the acrylic cover from the SolidWorks profile." %}
 </div>
 
 ## Bench results
 
-In the recorded run, we lifted a jug marked 6.35 kg. I estimate the jug rose about **28 cm at 2.3 cm/s** over the 12-second segment from 0:08 to 0:20.
+In the recorded run, we lifted a jug marked 6.35 kg. The footage does not establish whether it traveled the full 2 ft. I estimate the jug rose about **28 cm at 2.3 cm/s** over the 12-second segment from 0:08 to 0:20.
 
 The cord slipped when we tried to hold it with a knot, so we switched to double-sided tape. The tape held through the lift, but it also thickened the surface the first wraps sit on. I measured **0.400 inches (10.16 mm)** across the tape. With an assumed 1 mm cord, the first wrap brings the modeled torque for a 7 kg lift to **3.52 kgf·cm**, close to the motor’s **3.50 kgf·cm** rating. Stacked wraps increase the effective diameter and the torque needed to lift the same load. We saw intermittent stalling during testing. Friction, alignment, and starting torque could also have contributed.
 

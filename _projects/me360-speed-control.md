@@ -9,9 +9,9 @@ kicker: Electromechanical design · Completed build
 context: Boston University · ME360 · Fall 2026
 summary: >-
   I designed the chassis in SolidWorks for a cart carrying a freestanding 12-inch aluminum bar.
-  Our team drove the cart 6 ft out and back in one class trial and 10 ft out and back in the other. The bar was upright at the end of both runs.
-  <a href="#run-footage-and-class-trials">Watch the 10 ft practice run</a>.
-feature_order: 13
+  The challenge was to brake, reverse and stop without tipping the bar.
+  <span class="test-links"><a href="#run-footage-and-class-trials">Watch the 10 ft practice run</a> <a href="#requirements-and-verification">Requirements</a></span>
+feature_order: -2
 sort_date: "2026-12-09"
 card_title: Motor speed control cart
 card_category: Electromechanical design
@@ -20,7 +20,7 @@ project_group: engineering
 excerpt: I designed the chassis in SolidWorks for a cart that had to carry an upright bar supported only at its base.
 result: Our team completed 6 ft and 10 ft one-way classroom trials, returning to the start with the bar upright.
 tldr_role: Cart CAD and team prototyping
-tldr_contribution: I designed the chassis in SolidWorks. One teammate designed the 3D-printed wheels, and another wrote the Arduino controller code. We built and tested the cart together.
+tldr_contribution: I modeled the platform, axle mounts and drivetrain layout. Vivian designed the 3D-printed wheels. Jinyu wrote the Arduino controller code. We built and tested the cart together.
 tools: SolidWorks · Arduino · Laser cutting · Encoder feedback
 card_image: /images/projects/me360/speed-control-loaded-cart.jpg
 card_alt: Four-wheel cart with the bar upright on its baseplate and the controller beside it
@@ -33,9 +33,9 @@ hero_height: 1056
 hero_caption: The cart at the end of the 10 ft practice run, with the bar upright on the baseplate.
 ---
 
-[Review the requirements](#requirements-and-verification)
-
 ## Run footage and class trials
+
+The recordings below show practice runs. In class, we drove separate 6 ft and 10 ft out-and-back trials. The bar was upright at both final stops.
 
 The programmed 10 ft out-and-back cycle takes 14.1 s. In the practice video, the cart takes about 14 s from first motion to final stop.
 
@@ -89,7 +89,7 @@ I modeled the platform, axle mounts, axles, motor, and component layout as a Sol
 
 <div class="project-photo-pair">
 {% include project-figure.html src="/images/projects/me360/speed-control-cart-side-view.jpg" alt="Side view of the red printed wheels, laser-cut baseplate, driver heatsink, and encoder wiring" width="1600" height="1200" caption="The red printed wheels sit on either side of the plywood baseplate." %}
-{% include project-figure.html src="/images/projects/me360/speed-control-cart-overhead-view.jpg" alt="Overhead view of the laser-cut platform with the Arduino Uno, motor driver, wiring, and four red wheels" width="1600" height="1200" caption="The Arduino Uno and motor driver sit beside the bar on the baseplate." %}
+{% include project-figure.html src="/images/projects/me360/speed-control-cart-overhead-view.jpg" alt="Overhead view with the upright bar removed, showing the laser-cut platform, Arduino Uno, motor driver, wiring, and four red wheels" width="1600" height="1200" caption="With the bar removed, the Arduino Uno, motor driver and wiring are visible on the baseplate." %}
 </div>
 
 We laser-cut the plywood baseplate. During a December 8 tuning run, the bar fell near a tape marker. The printed wheels were not round, and the uneven floor also made it harder to keep the bar upright. We reduced the maximum commanded acceleration and retested.

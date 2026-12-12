@@ -84,7 +84,20 @@ components:
 
 # Design System: Aaron Lin Engineering Portfolio
 
-## Overview
+## Current portfolio
+
+The working stylesheet is `assets/css/engineering.css`. The earlier folio specification below records the original design. For the current site, use the following decisions where they differ.
+
+- The light palette pairs #F8FAFC with #142338 and #134BBD. The dark palette pairs #101C2C with #F3F7FF and #93BDFF. The optional orange accent remains centralized. Both themes use light drawing surfaces.
+- Barlow Semi Condensed sets headings. IBM Plex Sans sets body copy, navigation and measurements. The Latin subsets and their licenses live under `assets/fonts/`. Keep preloads synchronized with the font declarations.
+- Home pairs the cart side view and assembled gearbox at their natural proportions. The first two entries are curated directly in `_pages/about.md`. The index groups projects by status and discipline, then orders each group by date. Project titles and evidence replace decorative numbering.
+- The page width caps at 1380px. Case studies open with a full-width header that pairs the summary with the uncropped hero image. Below 961px it stacks before the contents menu. The role, contribution and evidence summary precedes the narrative.
+- Preserve the [project contents](#project-contents) keyboard and offset behavior. When leaving a case study, record the fragment only if its heading is aligned under the masthead. Re-align that heading on a cold history return after fonts load. Leave ordinary scroll restoration to the browser.
+- Experience retains the contact rail. Projects uses section links, and Contact pairs a portrait with direct contact and document links. The résumé PDF and engineering brief remain separate artifacts.
+
+## Previous folio reference
+
+### Overview
 
 **Creative North Star: “The Engineering Review Folio”**
 

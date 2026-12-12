@@ -10,32 +10,40 @@ redirect_from:
   - /about.html
 ---
 
-<section class="home-hero" id="about">
-  <div class="home-hero-copy">
-    <h1>Hi, I'm Aaron.</h1>
-    <p class="intro">I take mechanical designs from CAD and analysis through fabrication and testing, with work in rocket hardware, aerodynamics, and robotics.</p>
-    <p>I'm a mechanical engineering junior at <a class="org-link" href="https://www.bu.edu/eng/academics/departments-and-divisions/mechanical-engineering/">Boston University</a>, with an aerospace concentration and a Materials Science &amp; Engineering minor. I'm seeking a <strong>Summer 2027 internship</strong> in mechanical design, aerospace, or product development. Expected graduation: May 2028.</p>
-    <div class="actions">
-      <a class="portfolio-button primary" href="{{ '/files/Aaron_Lin_resume_2026.pdf' | relative_url }}">Resume (PDF)</a>
-      <a class="portfolio-button" href="{{ '/projects/' | relative_url }}">Explore projects</a>
-      <a class="portfolio-button" href="mailto:{{ site.author.email }}">Email me</a>
-    </div>
-    <p class="home-brief-link"><a href="{{ '/files/Aaron_Lin_engineering_portfolio.pdf' | relative_url }}">5-page engineering brief · PDF · 2.1 MB</a></p>
+<section class="introduction" id="about">
+  <div>
+    <h1>I’m Aaron, a mechanical engineering student at <a href="https://www.bu.edu/eng/academics/departments-and-divisions/mechanical-engineering/">Boston University</a>.</h1>
+    <p>I’m looking for a summer 2027 internship in mechanical design, aerospace, or product development.</p>
   </div>
-  <aside class="home-hero-profile" aria-label="Aaron Lin contact information">
-    <div class="home-profile-portrait">
-      <img src="{{ '/images/profile-headshot.jpg' | relative_url }}" alt="Headshot of Aaron Lin" width="600" height="600" fetchpriority="high">
-    </div>
-    <div>
-      <p class="home-profile-role">Mechanical Engineering<br>Boston University</p>
-      <p class="home-profile-location">Boston, MA</p>
-      <ul class="home-contact-links">
-        <li><a href="mailto:{{ site.author.email }}">Email</a></li>
-        <li><a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/">LinkedIn</a></li>
-        <li><a href="{{ '/files/Aaron_Lin_resume_2026.pdf' | relative_url }}">Resume</a></li>
-      </ul>
-    </div>
-  </aside>
+  <div class="intro-links">
+    <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+    <a href="{{ '/files/Aaron_Lin_resume_2026.pdf' | relative_url }}">Résumé (PDF)</a>
+    <a href="{{ '/files/Aaron_Lin_engineering_portfolio.pdf' | relative_url }}">Engineering brief (PDF)</a>
+  </div>
+</section>
+
+<section aria-labelledby="selected-projects-title" class="builds">
+  <h2 id="selected-projects-title" class="visually-hidden">Selected projects</h2>
+  <div class="build-pair">
+    <article>
+      <a href="{{ '/projects/me360-speed-control/' | relative_url }}">
+        <img src="{{ '/images/projects/me360/speed-control-cart-side-view.jpg' | relative_url }}" width="1600" height="1200" alt="Side view of our plywood cart and its red printed wheels" fetchpriority="high">
+        <h3>Motor speed control cart</h3>
+      </a>
+      <p>I designed the chassis. The tricky part was getting the cart to brake and reverse without tipping the 12-inch bar resting on it.</p>
+    </article>
+    <article>
+      <a href="{{ '/projects/me358-gearbox/' | relative_url }}">
+        <img src="{{ '/images/projects/me358-gearbox/assembled-gearbox.jpg' | relative_url }}" width="1129" height="1110" alt="Our bench-mounted gearbox with line wound on the output spool">
+        <h3>Motor-driven lifting gearbox</h3>
+      </a>
+      <p>I modeled the gearbox and machined both shafts. We designed for 7 kg and lifted a 6.35 kg jug on the bench.</p>
+    </article>
+  </div>
+  <div class="more-work">
+    <a href="{{ '/projects/rocket-nozzle/' | relative_url }}">Rocket nozzle drawings and static fire</a>
+    <a href="{{ '/projects/' | relative_url }}">All projects</a>
+  </div>
 </section>
 
 <section class="home-section home-section--in-progress" aria-labelledby="in-progress-title" markdown="1">
@@ -47,20 +55,12 @@ redirect_from:
 {% include project-cards.html status="In progress" split_links=true %}
 </section>
 
-<section class="home-section" aria-labelledby="selected-projects-title" markdown="1">
-<div class="home-section-heading">
-  <h2 id="selected-projects-title">Selected projects</h2>
-  <a href="{{ '/projects/' | relative_url }}">View all projects</a>
-</div>
-
-{% include project-cards.html limit=3 status="Completed" split_links=true %}
-</section>
-
 <section class="home-section" aria-labelledby="recent-experience-title">
   <div class="home-section-heading">
     <h2 id="recent-experience-title">Recent experience</h2>
     <a href="{{ '/cv/' | relative_url }}">View full experience</a>
   </div>
+  <p>At Boston University, I concentrate in aerospace and minor in Materials Science &amp; Engineering. I expect to graduate in May 2028.</p>
   <div class="home-experience-grid">
     <article>
       <p class="home-experience-meta">September 2024–present · Boston, MA</p>
@@ -88,5 +88,5 @@ redirect_from:
 
 If you're hiring for Summer 2027, I'd be glad to talk about design, prototyping, or test work.
 
-[{{ site.author.email }}](mailto:{{ site.author.email }}) · [LinkedIn](https://www.linkedin.com/in/{{ site.author.linkedin }}/) · [Resume (PDF)]({{ '/files/Aaron_Lin_resume_2026.pdf' | relative_url }})
+[{{ site.author.email }}](mailto:{{ site.author.email }}) · [LinkedIn](https://www.linkedin.com/in/{{ site.author.linkedin }}/) · [Résumé (PDF)]({{ '/files/Aaron_Lin_resume_2026.pdf' | relative_url }})
 </section>

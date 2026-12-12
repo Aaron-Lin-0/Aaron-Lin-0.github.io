@@ -1,17 +1,21 @@
 ---
 layout: engineering
 title: "Contact"
-summary: "Email me or connect on LinkedIn to talk about mechanical design, aerospace projects, prototyping, or testing."
 permalink: /contact/
 author_profile: false
 utility_page: true
 ---
 
-I'm seeking a **Summer 2027 internship** in mechanical design, aerospace, or product development. Email is the best way to reach me about a role or discuss my project work.
-
-- **Email:** [{{ site.author.email }}](mailto:{{ site.author.email }})
-- **LinkedIn:** [Aaron Lin](https://www.linkedin.com/in/{{ site.author.linkedin }}/)
-- **Resume:** [Download my current resume (PDF)]({{ '/files/Aaron_Lin_resume_2026.pdf' | relative_url }})
-- **Engineering brief:** [View the five-page engineering brief (PDF)]({{ '/files/Aaron_Lin_engineering_portfolio.pdf' | relative_url }})
-
-I'm based in Boston and study mechanical engineering at Boston University, with an aerospace concentration and a Materials Science & Engineering minor. Expected graduation: May 2028.
+<div class="contact-spread">
+  <img src="{{ '/images/profile-headshot.jpg' | relative_url }}" width="600" height="600" alt="Aaron Lin">
+  <div>
+    <p class="intro">I’m looking for a <strong>Summer 2027 internship</strong> in mechanical design, aerospace, or product development. Email is the best way to reach me.</p>
+    <a class="address" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+    <p>I’m based in Boston and study mechanical engineering at Boston University. I expect to graduate in May 2028 with an aerospace concentration and a Materials Science &amp; Engineering minor.</p>
+    <div class="actions">
+      <a class="portfolio-button primary" href="https://www.linkedin.com/in/{{ site.author.linkedin }}/">LinkedIn</a>
+      <a class="portfolio-button" href="{{ '/files/Aaron_Lin_resume_2026.pdf' | relative_url }}">Résumé (PDF)</a>
+      <a href="{{ '/files/Aaron_Lin_engineering_portfolio.pdf' | relative_url }}">Five-page engineering brief (PDF)</a>
+    </div>
+  </div>
+</div>

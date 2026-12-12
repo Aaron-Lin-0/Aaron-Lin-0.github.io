@@ -31,8 +31,7 @@
     {% endif %}
     {% if include.split_links %}</a>{% endif %}
     <div class="project-card-body">
-      {% assign project_number = forloop.index | prepend: '0' | slice: -2, 2 %}
-      <div class="project-card-meta"><span class="project-index">{{ project_number }}</span><p class="eyebrow">{{ project.card_category }} &middot; {{ project.status }}</p></div>
+      <div class="project-card-meta"><p class="eyebrow">{{ project.card_category }}{% unless project.status == "Completed" %} (in progress){% endunless %}</p></div>
       <h3>{% if include.split_links %}<a class="project-card-title-link" id="{{ project_title_id }}" href="{{ project.url | relative_url }}">{% endif %}{{ project.card_title }}{% if include.split_links %}</a>{% endif %}</h3>
       <p>{{ project.excerpt }}</p>
       <p class="project-result">{{ project.result }}</p>

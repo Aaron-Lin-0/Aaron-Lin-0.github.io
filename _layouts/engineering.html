@@ -1,18 +1,26 @@
 ---
 layout: default
 ---
-<main id="main" class="engineering-site engineering-style-{{ site.portfolio_style | default: 'folio' }}{% if page.home_page %} engineering-home{% endif %}{% if page.collection == 'projects' %} engineering-project{% endif %}{% if page.utility_page %} engineering-utility{% endif %}">
+<main id="main" tabindex="-1" class="engineering-site{% if page.url == '/projects/' %} project-index-page{% endif %}{% if page.url == '/cv/' %} experience-page{% endif %} engineering-style-{{ site.portfolio_style | default: 'folio' }}{% if page.home_page %} engineering-home{% endif %}{% if page.collection == 'projects' %} engineering-project{% endif %}{% if page.utility_page %} engineering-utility{% endif %}">
   {% if page.home_page %}
     <div class="engineering-main engineering-main--home">
       <div class="engineering-content">{{ content }}</div>
     </div>
   {% else %}
-  {% if page.collection == 'projects' %}<div class="project-entry-links"><a class="back-link" href="{{ '/projects/' | relative_url }}">&larr; All projects</a><a href="{{ '/files/Aaron_Lin_resume_2026.pdf' | relative_url }}">Resume (PDF)</a></div>{% endif %}
+  {% if page.collection == 'projects' %}<div class="project-entry-links"><a class="back-link" href="{{ '/projects/' | relative_url }}">&larr; All projects</a><a href="{{ '/files/Aaron_Lin_resume_2026.pdf' | relative_url }}">Résumé (PDF)</a></div>{% endif %}
   <header class="engineering-header">
-    {% if page.kicker %}<p class="eyebrow">{{ page.kicker }}</p>{% endif %}
-    <h1>{{ page.title }}</h1>
-    {% if page.summary %}<p class="intro">{{ page.summary }}</p>{% endif %}
-    {% if page.context %}<p class="project-context">{{ page.context }}</p>{% endif %}
+    <div>
+      {% if page.kicker %}<p class="eyebrow">{{ page.kicker }}</p>{% endif %}
+      <h1>{{ page.title }}</h1>
+      {% if page.summary %}<p class="intro">{{ page.summary }}</p>{% endif %}
+      {% if page.context %}<p class="project-context">{{ page.context }}</p>{% endif %}
+    </div>
+    {% if page.collection == 'projects' and page.hero_image %}
+      <figure class="project-hero{% if page.hero_fit == 'intrinsic' %} project-hero--intrinsic{% endif %}">
+        <a class="project-image-link" href="{{ page.hero_image | relative_url }}"><img src="{{ page.hero_image | relative_url }}" alt="{{ page.hero_alt }}" width="{{ page.hero_width }}" height="{{ page.hero_height }}" style="view-transition-name: project-{{ page.slug | slugify }};"></a>
+        <figcaption>{% if page.hero_caption %}{{ page.hero_caption }}{% endif %}<a class="project-hero__full-size" href="{{ page.hero_image | relative_url }}">Open full-size image</a></figcaption>
+      </figure>
+    {% endif %}
   </header>
   <div class="engineering-shell">
     {% unless page.collection == 'projects' %}
@@ -32,12 +40,6 @@ layout: default
     {% endif %}
     <div class="engineering-main">
       {% if page.collection == 'projects' %}{% include project-tldr.html %}{% endif %}
-      {% if page.collection == 'projects' and page.hero_image %}
-        <figure class="project-hero">
-          <a class="project-image-link" href="{{ page.hero_image | relative_url }}"><img src="{{ page.hero_image | relative_url }}" alt="{{ page.hero_alt }}" width="{{ page.hero_width }}" height="{{ page.hero_height }}" style="view-transition-name: project-{{ page.slug | slugify }};"></a>
-          <figcaption>{% if page.hero_caption %}{{ page.hero_caption }}{% endif %}<a class="project-hero__full-size" href="{{ page.hero_image | relative_url }}">Open full-size image</a></figcaption>
-        </figure>
-      {% endif %}
       <div class="engineering-content">{{ content }}</div>
       {% if page.collection == 'projects' %}<div class="project-end"><a href="{{ '/projects/' | relative_url }}">More projects</a> <a href="mailto:{{ site.author.email }}">Ask me about this project</a></div>{% endif %}
     </div>

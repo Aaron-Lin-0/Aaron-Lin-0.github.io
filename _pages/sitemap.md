@@ -8,6 +8,7 @@ author_profile: false
 - [Home]({{ '/' | relative_url }})
 - [Projects]({{ '/projects/' | relative_url }})
 - [Experience]({{ '/cv/' | relative_url }})
+- [Contact]({{ '/contact/' | relative_url }})
 
 ## Project case studies
 

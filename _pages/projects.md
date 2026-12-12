@@ -1,17 +1,18 @@
 ---
 layout: engineering
 title: "Projects"
-kicker: "Aaron Lin · Engineering portfolio"
-summary: "My contributions, design decisions, and evidence across mechanical design, aerospace analysis, and prototype testing."
+summary: "I’m comparing fairing shapes for ARGO. My recent builds include a motorized cart, a lifting gearbox and a joystick-controlled gantry."
+utility_page: true
 permalink: /projects/
 author_profile: false
 ---
 
-Choose a starting point for your review:
-
-- **Mechanical design:** [Cartesian fishing game]({{ '/projects/me360/' | relative_url }}) — CAD, mechanical layout, fabrication, controls, and completed classroom demonstration.
-- **Aerospace analysis:** [ARGO fairing]({{ '/projects/argo-fairing/' | relative_url }}) — aerodynamic geometry comparisons at a Mach 2.81 design condition; in progress.
-- **Design through fabrication:** [Rocket nozzle]({{ '/projects/rocket-nozzle/' | relative_url }}) — flow calculations, drawings, pressure FEA, resin printing, and team static-fire integration; completed.
+<nav class="jump" aria-label="Project sections">
+  <a href="#engineering-projects">Engineering projects</a>
+  <a href="#laboratory-and-analytical-studies">Lab studies</a>
+  <a href="#cad-exercises">CAD exercises</a>
+  <a href="{{ '/files/Aaron_Lin_resume_2026.pdf' | relative_url }}">Résumé (PDF)</a>
+</nav>
 
 ## In progress
 

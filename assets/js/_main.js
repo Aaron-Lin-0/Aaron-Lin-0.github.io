@@ -135,7 +135,21 @@ function initProjectToc() {
   // Revealing the contents menu can move a fragment target after native arrival.
   var navigation = window.performance.getEntriesByType('navigation')[0];
   var initialTarget = headings.filter(function (heading) { return '#' + heading.id === window.location.hash; })[0];
-  if (initialTarget && navigation && navigation.type === 'navigate') {
+  // On a cold history load, the browser can restore a pixel position before
+  // fonts and the contents rail settle. Only re-align a previously pinned
+  // heading. Readers who scrolled past it keep their own reading position.
+  window.addEventListener('pagehide', function () {
+    var target = headings.find(function (heading) { return '#' + heading.id === window.location.hash; });
+    if (!target) return;
+    var offset = parseFloat(window.getComputedStyle(target).scrollMarginTop);
+    var pinned = Math.abs(target.getBoundingClientRect().top - offset) < 2;
+    window.history.replaceState(Object.assign({}, window.history.state, {
+      projectAnchor: pinned ? target.id : null
+    }), '');
+  });
+  var restoreAnchor = navigation && navigation.type === 'back_forward' &&
+    initialTarget && window.history.state && window.history.state.projectAnchor === initialTarget.id;
+  if (initialTarget && navigation && (navigation.type === 'navigate' || restoreAnchor)) {
     ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (event) {
       window.addEventListener(event, function () { initialTarget = null; }, { once: true, passive: true });
     });

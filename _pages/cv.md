@@ -1,8 +1,7 @@
 ---
 layout: engineering
 title: "Experience"
-kicker: "Aaron Lin · Mechanical Engineering"
-summary: "My internships, student-team work, academic projects, and current resume."
+summary: "I’ve worked on aerodynamic design in Boston and plasma diagnostics in Sydney. I’m seeking a Summer 2027 engineering internship."
 permalink: /cv/
 author_profile: false
 redirect_from:
@@ -10,8 +9,10 @@ redirect_from:
   - /resume/
 ---
 
-[Download my latest resume (PDF)]({{ '/files/Aaron_Lin_resume_2026.pdf' | relative_url }}){: .portfolio-button .primary}
-[Engineering brief (5-page PDF)]({{ '/files/Aaron_Lin_engineering_portfolio.pdf' | relative_url }}){: .portfolio-button}
+<div class="actions">
+  <a class="portfolio-button primary" href="{{ '/files/Aaron_Lin_resume_2026.pdf' | relative_url }}" download>Download résumé (PDF)</a>
+  <a class="portfolio-button" href="{{ '/files/Aaron_Lin_engineering_portfolio.pdf' | relative_url }}">Engineering brief (5-page PDF)</a>
+</div>
 
 ## Engineering experience
 
@@ -59,6 +60,8 @@ I tested microphone directional sensitivity across an azimuthal sweep and docume
 
 ## Selected academic projects
 
+- **[Motor speed control cart]({{ '/projects/me360-speed-control/' | relative_url }})** — I designed the chassis. Our team completed 6 ft and 10 ft out-and-back class trials with the bar upright at both final stops.
+- **[Motor-driven lifting gearbox]({{ '/projects/me358-gearbox/' | relative_url }})** — I modeled the assembly and machined both shafts. We designed for 7 kg and lifted a jug marked 6.35 kg.
 - **[Cartesian fishing game]({{ '/projects/me360/' | relative_url }}):** I led SolidWorks design for the joystick-controlled gantry and modeled and 3D-printed seven custom mounts and brackets. A hand-guided test recorded three magnetic pickups and releases. The team demonstrated all three rounds in class.
 - **[The Deskinator]({{ '/projects/ek210-deskinator/' | relative_url }}):** I wrote the Arduino C++ navigation firmware and helped troubleshoot suction. The team upgraded the drivetrain from 6 V motors to 12 V, 300 RPM motors. The robot collected 72 of 95 rice grains (76%) in a hand-held suction test, and our team placed in the top four of about 20 groups.
 - **[Cartesian pen plotter exercise]({{ '/projects/me360-plotter/' | relative_url }}):** Our team developed a single lead-screw stage into a two-axis plotter. I connected my computer to the motor controller and sent square and circular G-code paths through Repetier-Host.
