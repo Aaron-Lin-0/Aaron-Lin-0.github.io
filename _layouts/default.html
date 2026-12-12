@@ -3,7 +3,7 @@ layout: compress
 ---
 
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js" data-accent="{{ site.portfolio_accent | default: 'blue' }}">
+<html data-concept="{{ site.portfolio_concept | escape }}" lang="{{ site.locale | slice: 0,2 }}" class="no-js" data-accent="{{ site.portfolio_accent | default: 'blue' }}">
   <head>
     {% include head.html %}
     {% include head/custom.html %}

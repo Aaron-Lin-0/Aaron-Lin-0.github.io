@@ -2,7 +2,7 @@
 layout: engineering
 title: "Experience"
 kicker: "Aaron Lin · Mechanical Engineering"
-summary: "My internships, student-team work, academic projects, and current resume."
+summary: "Mechanical engineering at Boston University, with experience in aerospace design and experimental plasma research."
 permalink: /cv/
 author_profile: false
 redirect_from:

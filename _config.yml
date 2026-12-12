@@ -1,7 +1,8 @@
 # Core site identity
 locale                   : "en-US"
 portfolio_accent         : "blue" # Change to "orange" to switch the complete accent palette.
-portfolio_style          : "bold" # Change to "folio" to use the quieter original portfolio treatment.
+portfolio_concept: draft
+portfolio_style          : "folio" # Change to "folio" to use the quieter original portfolio treatment.
 title                    : "Aaron Lin"
 title_separator          : "|"
 name                     : "Aaron Lin"

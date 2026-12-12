@@ -7,11 +7,12 @@ permalink: /projects/
 author_profile: false
 ---
 
-Choose a starting point for your review:
-
-- **Mechanical design:** [Cartesian fishing game]({{ '/projects/me360/' | relative_url }}) — CAD, mechanical layout, fabrication, controls, and a completed classroom demonstration.
-- **Aerospace analysis:** [ARGO fairing]({{ '/projects/argo-fairing/' | relative_url }}) — ongoing comparisons of fairing shapes at Mach 2.81.
-- **Design through fabrication:** [Rocket nozzle]({{ '/projects/rocket-nozzle/' | relative_url }}) — flow calculations, drawings, pressure FEA, resin printing, and team static-fire integration; completed.
+<nav class="jump" aria-label="Project categories">
+  <a href="#in-progress">In progress</a>
+  <a href="#engineering-projects">Engineering</a>
+  <a href="#laboratory-and-analytical-studies">Lab studies</a>
+  <a href="#cad-exercises">CAD</a>
+</nav>
 
 ## In progress
 

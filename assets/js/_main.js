@@ -135,7 +135,19 @@ function initProjectToc() {
   // Revealing the contents menu can move a fragment target after native arrival.
   var navigation = window.performance.getEntriesByType('navigation')[0];
   var initialTarget = headings.filter(function (heading) { return '#' + heading.id === window.location.hash; })[0];
-  if (initialTarget && navigation && navigation.type === 'navigate') {
+  // Restore only a fragment that was still aligned when the reader left.
+  // A reader who scrolled past it should retain the browser's saved position.
+  window.addEventListener('pagehide', function () {
+    var heading = document.getElementById(location.hash.slice(1));
+    var aligned = heading && Math.abs(heading.getBoundingClientRect().top - masthead.getBoundingClientRect().height - 16) < 2;
+    try {
+      history.replaceState(Object.assign({}, history.state, { alignedSection: aligned ? location.hash : null }), '');
+    } catch (error) {
+      // Leave native scroll restoration in charge if history is unavailable.
+    }
+  });
+  if (initialTarget && navigation && (navigation.type === 'navigate' ||
+      (navigation.type === 'back_forward' && history.state?.alignedSection === location.hash))) {
     ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (event) {
       window.addEventListener(event, function () { initialTarget = null; }, { once: true, passive: true });
     });
@@ -147,7 +159,7 @@ function initProjectToc() {
       queueUpdate();
     };
     var layoutReady = function () {
-      if (document.fonts) document.fonts.ready.then(alignInitialTarget);
+      if (document.fonts) document.fonts.ready.then(function () { requestAnimationFrame(alignInitialTarget); });
       else alignInitialTarget();
     };
     if (document.readyState === 'complete') layoutReady();
