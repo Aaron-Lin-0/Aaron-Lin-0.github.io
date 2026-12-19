@@ -10,7 +10,7 @@ context: Boston University · ME360 · Fall 2026
 summary: >-
   I designed the chassis in SolidWorks for a cart carrying a freestanding 12-inch aluminum bar.
   Our team drove the cart 6 ft out and back in one class trial and 10 ft out and back in the other. The bar was upright at the end of both runs.
-  <a href="#run-footage-and-class-trials">Watch the 10 ft practice run</a>.
+  <a href="#run-footage-and-class-trials">Watch the 10 ft practice run</a> · <a href="#motion-study-and-control">See the CAD animation</a>
 feature_order: 13
 sort_date: "2026-12-09"
 card_title: Motor speed control cart
@@ -22,15 +22,16 @@ result: Our team completed 6 ft and 10 ft one-way classroom trials, returning to
 tldr_role: Cart CAD and team prototyping
 tldr_contribution: I designed the chassis in SolidWorks. One teammate designed the 3D-printed wheels, and another wrote the Arduino controller code. We built and tested the cart together.
 tools: SolidWorks · Arduino · Laser cutting · Encoder feedback
-card_image: /images/projects/me360/speed-control-loaded-cart.jpg
-card_alt: Four-wheel cart with the bar upright on its baseplate and the controller beside it
-card_image_width: 1440
-card_image_height: 1056
+card_image: /images/projects/me360/speed-control-cart-side-view.jpg
+card_alt: Side view of the plywood chassis and electronics between two red printed wheels
+card_image_width: 1600
+card_image_height: 1200
+card_crop: true
 ---
 
 <div class="project-photo-pair">
 {% include project-figure.html src="/images/projects/me360/speed-control-cart-cad-isometric.png" alt="SolidWorks isometric view of the cart with the bar upright on the baseplate" width="680" height="510" caption="SolidWorks model with the 12-inch bar resting on its 1-inch-square base." %}
-{% include project-figure.html src="/images/projects/me360/speed-control-loaded-cart.jpg" alt="Overhead view of the built cart with the bar standing beside the controller" width="1440" height="1056" caption="The built cart at the final stop of the 10 ft practice run." %}
+{% include project-figure.html src="/images/projects/me360/speed-control-cart-cad-underside.png" alt="SolidWorks bottom view showing the four axle mounts and the motor and axle pulleys" width="900" height="675" caption="CAD view of the underside showing the axle mounts and timing pulleys." %}
 </div>
 
 [Review the requirements](#requirements-and-verification)
@@ -42,8 +43,9 @@ The programmed 10 ft out-and-back cycle takes 14.1 s. In the practice video, the
 We also completed 5 ft and 7 ft practice runs with the bar upright.
 
 {% capture lead_caption %}10 ft practice run, out and back · Silent. <a href="{{ '/files/me360-speed-control-10ft-720p.mp4' | relative_url }}" download>Download the 10 ft practice run (720p)</a>.{% endcapture %}
-<div class="video-grid video-grid--single" data-video-quality-grid>
-  {% include project-video-quality.html stem="me360-speed-control-10ft" poster="/images/projects/me360/speed-control-10ft-poster.jpg" aria="10 ft one-way practice run, out and back" caption=lead_caption %}
+<div class="video-grid" data-video-quality-grid>
+  {% include project-video-quality.html stem="me360-speed-control-10ft" poster="/images/projects/me360/speed-control-10ft-poster.jpg" aria="10 ft one-way practice run, out and back" download="10 ft practice run (720p)" caption=lead_caption %}
+  {% include project-figure.html src="/images/projects/me360/speed-control-loaded-cart.jpg" alt="Overhead view of the built cart with the bar standing beside the controller" width="1440" height="1056" caption="The built cart at the final stop of the 10 ft practice run." %}
 </div>
 
 <details>
@@ -62,19 +64,19 @@ We also completed 5 ft and 7 ft practice runs with the bar upright.
   </div>
 </details>
 
-## Requirements and evidence
+## Cart design and testing
 {: #requirements-and-verification }
 
 <p class="project-table-hint" aria-hidden="true">Swipe to view all columns</p>
 <div class="project-table-region" role="region" aria-label="Cart requirements and evidence" tabindex="0" markdown="1">
 
-| Assignment requirement | Design and evidence |
+| Assignment requirement | What we built and tested |
 | --- | --- |
 | Carry the bar supported only at its base, with no glue, fasteners, or side supports | The bar rests directly on the baseplate and stays upright through reversal and return in the practice footage. |
-| Complete the mandatory 10 ft and assigned 5–10 ft trials from rest and back to rest | The team completed 10 ft and 6 ft one-way runs in class and observed the bar upright at the final stop. |
+| Complete the mandatory 10 ft and assigned 5–10 ft trials from rest and back to rest | We drove 10 ft out and back in one class trial and 6 ft out and back in the other. The bar finished upright both times. |
 | Estimate the tipping limit | The bar’s 1:12 width-to-height ratio gives a theoretical limit of 2.68 ft/s². |
 | Use a wheeled rotary model, size the wheels, and find the fastest stable profile for 10 ft out and 10 ft back | At 240 rpm, a wheel 4.94 inches in diameter would reach the ideal profile’s peak speed. We used 4.0-inch wheels, and our Arduino sketch uses 3.987 inches as the effective rolling diameter. |
-| Implement proportional speed feedback and refine the physical cart | The Arduino sketch we used applies encoder feedback and proportional speed correction with feed-forward. The team reduced commanded acceleration during testing. |
+| Implement proportional speed feedback and refine the physical cart | The Arduino sketch we used applies encoder feedback and proportional speed correction with feed-forward. We reduced the commanded acceleration during testing. |
 
 </div>
 
@@ -82,10 +84,7 @@ We also completed 5 ft and 7 ft practice runs with the bar upright.
 
 I modeled the platform, axle mounts, axles, motor, and component layout as a SolidWorks assembly. The laser-cut platform carries the drivetrain and electronics and provides the flat surface for the upright bar.
 
-<div class="project-photo-pair">
-{% include project-figure.html src="/images/projects/me360/speed-control-cart-cad-underside.png" alt="SolidWorks bottom view showing the four axle mounts and the motor and axle pulleys" width="900" height="675" caption="Underside showing the axle mounts and timing pulleys." %}
-{% include project-figure.html src="/images/projects/me360/speed-control-cart-overhead-view.jpg" alt="Overhead view of the laser-cut platform with the Arduino Uno, motor driver, wiring, and four red wheels" width="1600" height="1200" caption="The Arduino Uno and motor driver sit beside the bar on the baseplate." %}
-</div>
+{% include project-figure.html src="/images/projects/me360/speed-control-cart-overhead-view.jpg" alt="Overhead view of the laser-cut platform with the Arduino Uno, motor driver, wiring, and four red wheels" width="1600" height="1200" caption="With the bar removed, you can see the Arduino Uno, motor driver and wiring on the plywood chassis." %}
 
 We laser-cut the plywood baseplate. During a December 8 tuning run, the bar fell near a tape marker. The printed wheels were not round, and the uneven floor also made it harder to keep the bar upright. We reduced the maximum commanded acceleration and retested.
 
@@ -110,16 +109,10 @@ We laser-cut the plywood baseplate. During a December 8 tuning run, the bar fell
 
 At the point of tipping, gravity and the apparent horizontal load produce equal moments about an edge of the bar’s base. For a uniform rigid bar on a level platform, assuming no sliding, the limiting acceleration is gravity times the base width divided by the height. The bar’s nominal width-to-height ratio of 1:12 gives **2.68 ft/s²**. The same idealized limit applies when braking, with the opposite edge acting as the pivot.
 
-The rotary study uses the Arduino velocity profile for the 10 ft round trip. I rendered the clip from the solved SolidWorks positions and centered the track for display.
+I used the cart positions from Motion Study 2 to animate the full SolidWorks assembly with its 12-inch slotted aluminum bar. The study uses the speed profile from our Arduino sketch for the 10 ft run out and back.
 
 <div class="video-grid video-grid--single">
-<figure>
-  <video controls loading="lazy" width="1920" height="1080" preload="none" playsinline aria-label="CAD animation of the cart traveling 10 feet out and back with the bar upright" poster="{{ '/images/projects/me360/speed-control-study-2-poster.jpg' | relative_url }}">
-    <source src="{{ '/files/me360-cart-motion-study-2-1080p60.mp4' | relative_url }}" type="video/mp4">
-    <a href="{{ '/files/me360-cart-motion-study-2-1080p60.mp4' | relative_url }}">Download the CAD animation of the rotary study</a>.
-  </video>
-  <figcaption>Motion Study 2 · CAD animation · 0:14 · Silent. <a href="{{ '/files/me360-cart-motion-study-2-1080p60.mp4' | relative_url }}">Download the model clip</a>.</figcaption>
-</figure>
+  {% include project-cad-video.html src="/files/me360-cart-motion-study-2-1080p60.mp4" poster="/images/projects/me360/speed-control-study-2-poster.jpg" label="Motion Study 2 with the detailed cart assembly" caption="The cart brakes at the far end, pauses for half a second, then reverses. The white marks are one foot apart." duration="0:14" high="/files/me360-cart-motion-study-2-1440p60.mp4" %}
 </div>
 
 The Arduino sketch we used plans each leg from rest to rest. With its 10 ft setting, it calls for **0.94 ft/s² outbound**, **0.80 ft/s² on the return**, and a **0.5 s pause** before reversing. The gentler return and pause give the bar time to settle. The full profile takes **14.1 s**.

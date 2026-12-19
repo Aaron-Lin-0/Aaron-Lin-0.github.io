@@ -56,9 +56,10 @@ The ball valve exercise combined a housing, ball, shaft, covers, handle, reducer
 
 The section view made the stack of the ball, shaft, housing, covers, and fasteners legible in one frame. The exterior view then confirmed the handle position and the relationship between the two reducers and the main body. Together, the views document both the assembled form and the internal arrangement.
 
-{% include project-figure.html src="/images/projects/me357/ball-valve-exploded.jpg" alt="Exploded ball valve model with covers, reducers, ball, shaft, handle, and fasteners separated from the housing" width="1290" height="910" caption="Still from the ball valve exploded-view animation." %}
-
-{% include project-figure.html src="/images/projects/me357/ball-valve-handle.jpg" alt="Ball valve model with a transparent housing exposing the ball beneath the handle and shaft" width="1010" height="730" caption="Still from the handle-motion study, with the housing transparent to expose the ball." %}
+<div class="video-grid">
+  {% include project-cad-video.html src="/files/me357-ball-valve-exploded.mp4" poster="/images/projects/me357/ball-valve-exploded-poster.jpg" label="Exploded ball valve assembly" caption="The covers separate to expose the seals, ball and shaft." duration="0:02" still="/images/projects/me357/ball-valve-exploded.jpg" %}
+  {% include project-cad-video.html src="/files/me357-ball-valve-handle.mp4" poster="/images/projects/me357/ball-valve-handle-poster.jpg" label="Ball valve handle motion" caption="The transparent housing shows the ball turning with the handle." duration="0:05" still="/images/projects/me357/ball-valve-handle.jpg" %}
+</div>
 
 ## Wheel assembly and bill of materials
 
@@ -76,17 +77,21 @@ The rocker and four-bar exercises used exploded views to show links, pins, beari
 
 {% include project-figure.html src="/images/projects/me357/four-bar-assembly.png" alt="Assembled four-bar linkage in front, side, and top drawing views" width="1800" height="1165" caption="Orthographic views of the assembled four-bar linkage." %}
 
-{% include project-figure.html src="/images/projects/me357/four-bar-motion.jpg" alt="Shaded four-bar linkage model in an angled position with a circular path trace beside the mechanism" width="1410" height="950" caption="Still from the four-bar motion study, showing the linkage position and path trace." %}
+<div class="video-grid video-grid--single">
+  {% include project-cad-video.html src="/files/me357-four-bar.mp4" poster="/images/projects/me357/four-bar-poster.jpg" label="Four-bar linkage motion study" caption="The moving link stays parallel to the base as the pin traces a circle." duration="0:05" still="/images/projects/me357/four-bar-motion.jpg" %}
+</div>
 
 {% include project-figure.html src="/images/projects/me357/four-bar-path.png" alt="Coursework plot of the four-bar linkage motion path, with X and Y displacement axes in inches" width="1224" height="1584" caption="Motion-path plot exported for the four-bar coursework. This is a simulation result, not a measured mechanism trajectory." %}
 
 ## Gearbox assembly
 
-The gearbox coursework used supplied components. These stills from the assembly animation show the supporting plates and the gear arrangement with the plates hidden.
+I assembled the gearbox from supplied components and hid the support plates partway through the animation to show the gear train.
 
-{% include project-figure.html src="/images/projects/me357/gearbox-assembly.jpg" alt="Close-up of the gearbox model with a motor, support plate, bearings, and visible gears" width="700" height="720" caption="Gearbox assembly close-up from the coursework animation." %}
+<div class="video-grid video-grid--single">
+  {% include project-cad-video.html src="/files/me357-gearbox.mp4" poster="/images/projects/me357/gearbox-poster.jpg" label="Gearbox coursework animation" caption="The gears transfer motion from the motor to the propeller shaft." duration="0:10" still="/images/projects/me357/gearbox-gears.jpg" %}
+</div>
 
-{% include project-figure.html src="/images/projects/me357/gearbox-gears.jpg" alt="Close-up of the gearbox with its support plates hidden to expose gears, shafts, and motor" width="700" height="720" caption="Gear arrangement with the support plates hidden. Components were supplied for the course assembly exercise." %}
+[View the assembled gearbox]({{ '/images/projects/me357/gearbox-assembly.jpg' | relative_url }})
 
 ## Part models and drawings
 

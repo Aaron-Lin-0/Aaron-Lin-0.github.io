@@ -1,8 +1,8 @@
 - name: Design and simulation
-  items: [SolidWorks, SolidWorks Simulation, HSMWorks, ANSYS Fluent, ANSYS Mechanical, OpenRocket, Onshape]
+  items: [SolidWorks, SolidWorks Simulation, HSMWorks, ANSYS Fluent, ANSYS Mechanical, COMSOL Multiphysics, OpenRocket, Onshape]
 - name: Programming and test
   items: [Python, MATLAB, C++, Arduino, Optical emission spectroscopy]
 - name: Fabrication
   items: [FDM printing, Resin printing, CNC machining, Manual lathe, Manual mill, Soldering]
 - name: Engineering analysis
-  items: [FEA, CFD, Supersonic aerodynamics, Compressible flow, GD&T fundamentals]
+  items: [FEA, CFD, Supersonic aerodynamics, Compressible flow, Mechanical vibrations, System dynamics, Numerical methods, GD&T fundamentals]

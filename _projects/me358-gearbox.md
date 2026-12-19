@@ -33,7 +33,7 @@ hero_height: 1080
 hero_caption: Two turns of the orange input gear give one and a half turns of the blue output gear in the opposite direction. CAD animation · 0:20 · Silent.
 ---
 
-[How the gearbox works](#how-it-works) · [Review the requirements](#requirements-and-verification)
+[See the gears turn](#how-it-works) · [Review the requirements](#requirements-and-verification)
 
 ## Objective and demonstration
 
@@ -43,9 +43,10 @@ The motor turns the spool to wind up the line. At **0:29**, the jug hangs clear 
 <figure class="project-figure video-feature video-feature--portrait">
   <video controls loading="lazy" width="580" height="1280" preload="none" playsinline aria-label="Gearbox bench test with a 6.35 kg jug" poster="{{ '/images/projects/me358-gearbox/bench-test-poster.jpg' | relative_url }}">
     <source src="{{ '/files/me358-gearbox-demonstration.mp4' | relative_url }}" type="video/mp4">
+    <track kind="captions" srclang="en" label="English" src="{{ '/files/me358-gearbox-demonstration-en.vtt' | relative_url }}">
     <a href="{{ '/files/me358-gearbox-demonstration.mp4' | relative_url }}" download>Download the gearbox demonstration</a>.
   </video>
-  <figcaption>6.35 kg bench test · 0:30 · Silent. <a href="{{ '/files/me358-gearbox-demonstration.mp4' | relative_url }}" download>Download the recording</a>.</figcaption>
+  <figcaption>6.35 kg bench test · 0:30 · Original audio with English captions. <a href="{{ '/files/me358-gearbox-demonstration.mp4' | relative_url }}" download>Download the recording</a>.</figcaption>
 </figure>
 {% include project-figure.html src="/images/projects/me358-gearbox/assembled-gearbox.jpg" alt="Bench-mounted gearbox with a white HDPE casing, a dark front cover, and line wound around the output spool" width="1129" height="1110" caption="The finished gearbox on the test bench with the lifting line wound around the printed spool." %}
 </div>
@@ -59,7 +60,8 @@ The goal was to lift 7 kg as quickly as possible over 2 ft of travel. We added 2
 
 Our instructor supplied the waterjet-cut aluminum gears. I modeled the gearbox in SolidWorks around the two pins that locate the HDPE casing on the motor fixture. The 18-tooth input gear drives the 24-tooth gear on the output shaft.
 
-<div class="video-grid video-grid--single">
+<div class="video-grid">
+  {% include project-cad-video.html src="/files/me359-gear-train.mp4" poster="/images/projects/me358-gearbox/me359-gear-train-poster.jpg" label="SolidWorks cutaway of the lifting gearbox" caption="The smaller orange gear drives the blue gear on the spool shaft." duration="0:06" %}
 <figure>
   <video controls loading="lazy" width="1920" height="1080" preload="none" playsinline aria-label="CAD turntable showing the assembled gearbox from the spool side around to the motor mount" poster="{{ '/images/projects/me358-gearbox/turntable-poster.jpg' | relative_url }}">
     <source src="{{ '/files/me358-gearbox-turntable-1080p60.mp4' | relative_url }}" type="video/mp4">
