@@ -246,6 +246,17 @@ $(document).ready(function () {
   initVideoQuality();
   initProjectImageViewer();
 
+  const hero = document.querySelector('.project-hero video');
+  if (hero) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!reducedMotion.matches) {
+      hero.play().catch(() => { /* Native controls remain available if autoplay is blocked. */ });
+    }
+    reducedMotion.addEventListener('change', event => {
+      if (event.matches) hero.pause();
+    });
+  }
+
   // Preserve the existing footer spacing after viewport changes.
   var bumpIt = function () {
     $("body").css("padding-bottom", "0");

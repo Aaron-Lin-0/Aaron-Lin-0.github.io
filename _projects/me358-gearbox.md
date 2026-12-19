@@ -8,7 +8,7 @@ permalink: /projects/me358-gearbox/
 kicker: Mechanical design · Completed
 context: "Boston University · ME359: Introduction to CAD/CAM · Fall 2026"
 summary: >-
-  I modeled the gearbox and machined both shafts for a 7 kg design load. In the bench test, we lifted a jug marked 6.35 kg.
+  We designed the gearbox to lift 7 kg. On the bench, we lifted a 6.35 kg jug.
   <a href="#objective-and-demonstration">Watch the 30-second bench test</a>.
 feature_order: 12
 sort_date: "2026-12-02"
@@ -16,8 +16,8 @@ card_title: Motor-driven lifting gearbox
 card_category: Mechanical design
 status: Completed
 project_group: engineering
-excerpt: I led the SolidWorks assembly design and machined both shafts for a compact 18-to-24-tooth gearbox.
-result: From 0:08 to 0:20, I estimate the 6.35 kg jug rose 28 cm, averaging 2.3 cm/s. I couldn't verify the full 2 ft of required travel from the video.
+excerpt: I led the SolidWorks assembly design and machined both shafts for a compact lifting gearbox.
+result: We lifted a 6.35 kg jug at an estimated average speed of 2.3 cm/s over 12 seconds.
 tldr_role: CAD lead
 tldr_contribution: I modeled the gearbox and pulley in SolidWorks, machined both shafts, and prepared the cover profile for laser cutting.
 tools: SolidWorks · Fusion 360 CAM · CNC milling and turning · Laser cutting
@@ -25,19 +25,19 @@ card_image: /images/projects/me358-gearbox/assembled-gearbox.jpg
 card_alt: Three-quarter view of the bench-mounted gearbox with its cover, winding line, and output spool
 card_image_width: 1129
 card_image_height: 1110
-hero_image: /images/projects/me358-gearbox/assembled-gearbox.jpg
-hero_alt: Bench-mounted gearbox with a white HDPE casing, a dark front cover, and line wound around the output spool
-hero_width: 1129
-hero_height: 1110
-hero_fit: intrinsic
-hero_caption: The gearbox bolts to the supplied motor fixture and winds the lifting line on a printed spool.
+hero_video: /files/me358-gearbox-orbit-1080p60.mp4
+hero_image: /images/projects/me358-gearbox/assembly-render.png
+hero_alt: CAD animation showing the spool and acrylic cover sliding off to reveal the two rotating spur gears
+hero_width: 1920
+hero_height: 1080
+hero_caption: Two turns of the orange input gear give one and a half turns of the blue output gear in the opposite direction. CAD animation · 0:20 · Silent.
 ---
 
-[Review the requirements](#requirements-and-verification)
+[How the gearbox works](#how-it-works) · [Review the requirements](#requirements-and-verification)
 
 ## Objective and demonstration
 
-The jug starts on the floor. At **0:29** it hangs clear of the floor.
+The motor turns the spool to wind up the line. At **0:29**, the jug hangs clear of the floor.
 
 <div class="project-photo-pair">
 <figure class="project-figure video-feature video-feature--portrait">
@@ -47,17 +47,27 @@ The jug starts on the floor. At **0:29** it hangs clear of the floor.
   </video>
   <figcaption>6.35 kg bench test · 0:30 · Silent. <a href="{{ '/files/me358-gearbox-demonstration.mp4' | relative_url }}" download>Download the recording</a>.</figcaption>
 </figure>
-{% include project-figure.html src="/images/projects/me358-gearbox/bench-lift-end.jpg" alt="Jug marked 14 pounds and 6.35 kilograms hanging from a carabiner above the shop floor" width="960" height="720" caption="The jug hanging at the end of the recorded run (0:29)." %}
+{% include project-figure.html src="/images/projects/me358-gearbox/assembled-gearbox.jpg" alt="Bench-mounted gearbox with a white HDPE casing, a dark front cover, and line wound around the output spool" width="1129" height="1110" caption="The finished gearbox on the test bench with the lifting line wound around the printed spool." %}
 </div>
 
 ## Design requirements
 {: #requirements-and-verification }
 
-The design target was a 7 kg load. The revised bench test called for 2 ft of travel. We sized the drivetrain with a 20% torque allowance for frictional losses and designed the casing to locate on the supplied motor fixture.
+The goal was to lift 7 kg as quickly as possible over 2 ft of travel. We added 20% to the calculated motor torque to account for friction.
 
 ## How it works
 
-I built the SolidWorks assembly around the supplied motor fixture and gear selection. Two diagonal mounting pins locate the HDPE casing. The input shaft drives the 18-tooth gear, which meshes with the 24-tooth gear and turns the output shaft.
+Our instructor supplied the waterjet-cut aluminum gears. I modeled the gearbox in SolidWorks around the two pins that locate the HDPE casing on the motor fixture. The 18-tooth input gear drives the 24-tooth gear on the output shaft.
+
+<div class="video-grid video-grid--single">
+<figure>
+  <video controls loading="lazy" width="1920" height="1080" preload="none" playsinline aria-label="CAD turntable showing the assembled gearbox from the spool side around to the motor mount" poster="{{ '/images/projects/me358-gearbox/turntable-poster.jpg' | relative_url }}">
+    <source src="{{ '/files/me358-gearbox-turntable-1080p60.mp4' | relative_url }}" type="video/mp4">
+    <a href="{{ '/files/me358-gearbox-turntable-1080p60.mp4' | relative_url }}" download>Download the assembly turntable</a>.
+  </video>
+  <figcaption>The motor sits behind the fixture, opposite the spool. CAD turntable · 0:12 · Silent. <a href="{{ '/files/me358-gearbox-turntable-1080p60.mp4' | relative_url }}" download>Download turntable</a>.</figcaption>
+</figure>
+</div>
 
 I designed the gear pockets at 0.85 and 1.10 inches in diameter so the gears could turn without rubbing the casing. The first fixture differed from its CAD model. The mounting pins lined up, but the input shaft missed the motor coupler. The assembly fit a second fixture.
 
@@ -93,7 +103,9 @@ I designed the gear pockets at 0.85 and 1.10 inches in diameter so the gears cou
 ## Gear selection
 {: #gear-selection-and-winding-radius }
 
-At steady lift, the 7 kg design load puts about **68.6 N** of tension on the line. At the assumed single-layer winding radius of 0.185 inches, that requires **0.323 N·m (3.29 kgf·cm)** at the output shaft. For the 24-tooth gear, that corresponds to about **25.4 N** of tangential tooth force and **9.3 N** of separating force at a 20° pressure angle. The gear comparison uses the motor’s nominal 100 rpm and adds 20% to the calculated motor torque.
+We chose the 18-tooth and 24-tooth gears to keep the shafts **0.875 inches** apart. At the motor’s nominal 100 rpm, the spool turns at **75 rpm**. The 36-tooth and 48-tooth gears give the same reduction but need twice the spacing.
+
+At steady lift, the 7 kg design load puts about **68.6 N** of tension on the line. At the assumed single-layer winding radius of 0.185 inches, that requires **0.323 N·m (3.29 kgf·cm)** at the output shaft. For the 24-tooth gear, that corresponds to about **25.4 N** of tangential tooth force and **9.3 N** of separating force at a 20° pressure angle. The comparison below uses the motor’s nominal 100 rpm and includes the 20% friction allowance.
 
 <p class="project-table-hint" aria-hidden="true">Swipe to view all columns</p>
 <div class="project-table-region" role="region" aria-label="Selected gear comparisons for the 7 kg load" tabindex="0" markdown="1">
@@ -108,7 +120,7 @@ At steady lift, the 7 kg design load puts about **68.6 N** of tension on the lin
 
 </div>
 
-We chose the small gears first and sized the winding end of the output shaft around that ratio. The 36-to-48 pair also gives **75 rpm** and needs twice the shaft spacing. At the assumed winding radius, the smaller pair leaves **0.54 kgf·cm** of torque margin and gives a calculated lift speed of **3.69 cm/s**. The SolidWorks motion study returned **3.70 cm/s** with the motor speed fixed at 100 rpm.
+We sized the winding end of the output shaft around the selected gear ratio. At a winding radius of 0.185 inches, the calculated torque margin was **0.54 kgf·cm** and the predicted lift speed was **3.69 cm/s**. The SolidWorks motion study gave **3.70 cm/s** with the motor fixed at 100 rpm.
 
 ## Fabrication
 
@@ -130,10 +142,13 @@ I exported the acrylic cover profile from SolidWorks and modeled the pulley for 
 
 ## Bench results
 
-In the recorded run, we lifted a jug marked 6.35 kg. I estimate the jug rose about **28 cm at 2.3 cm/s** over the 12-second segment from 0:08 to 0:20.
+From **0:08 to 0:20** in the video, I estimate the 6.35 kg jug rose **28 cm**, an average of **2.3 cm/s**.
 
+<div class="project-photo-pair">
+{% include project-figure.html src="/images/projects/me358-gearbox/bench-lift-end.jpg" alt="Jug marked 14 pounds and 6.35 kilograms hanging from a carabiner above the shop floor" width="960" height="720" caption="The jug hanging at the end of the recorded run (0:29)." %}
 {% include project-figure.html src="/images/projects/me358-gearbox/wound-spool.jpg" alt="Close-up of the output shaft with wound line and a knot next to the black spool flange" width="800" height="600" caption="The knot and cord wraps added to the winding diameter at the output shaft." %}
+</div>
 
-The cord slipped when we tried to hold it with a knot, so we switched to double-sided tape. The tape held through the lift, but it also thickened the surface the first wraps sit on. I measured **0.400 inches (10.16 mm)** across the tape. With an assumed 1 mm cord, the first wrap brings the modeled torque for a 7 kg lift to **3.52 kgf·cm**, close to the motor’s **3.50 kgf·cm** rating. Stacked wraps increase the effective diameter and the torque needed to lift the same load. We saw intermittent stalling during testing. Friction, alignment, and starting torque could also have contributed.
+The cord slipped when we secured it with a knot, so we switched to double-sided tape. The tape held through the lift. I measured a winding diameter of **0.400 inches (10.16 mm)** over the tape.
 
-Next time I’d measure the supplied fixture before designing around it. I’d size the winding surface for the largest effective diameter over the full lift, then compare gear ratios at that diameter. A marked 2 ft test could track lift distance, elapsed time, and motor speed under load.
+The motor stalled intermittently during testing. With the taped diameter and an assumed 1 mm cord, the first wrap brings the calculated motor torque for a 7 kg lift to **3.52 kgf·cm**, close to the motor’s **3.50 kgf·cm** rating. Each additional layer of cord increases the winding radius and the torque needed to lift the same load.
