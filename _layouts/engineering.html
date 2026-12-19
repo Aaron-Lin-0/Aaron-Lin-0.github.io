@@ -32,7 +32,15 @@ layout: default
     {% endif %}
     <div class="engineering-main">
       {% if page.collection == 'projects' %}{% include project-tldr.html %}{% endif %}
-      {% if page.collection == 'projects' and page.hero_image %}
+      {% if page.collection == 'projects' and page.hero_video %}
+        <figure class="project-hero">
+          <video controls muted loop playsinline preload="none" width="{{ page.hero_width }}" height="{{ page.hero_height }}" aria-label="{{ page.hero_alt | escape }}" poster="{{ page.hero_image | relative_url }}">
+            <source src="{{ page.hero_video | relative_url }}" type="video/mp4">
+            <a href="{{ page.hero_video | relative_url }}" download>Download the animation</a>
+          </video>
+          <figcaption>{{ page.hero_caption }} <a href="{{ page.hero_video | relative_url }}" download>Download MP4</a> · <a href="{{ page.hero_image | relative_url }}">View still</a></figcaption>
+        </figure>
+      {% elsif page.collection == 'projects' and page.hero_image %}
         <figure class="project-hero">
           <a class="project-image-link" href="{{ page.hero_image | relative_url }}"><img src="{{ page.hero_image | relative_url }}" alt="{{ page.hero_alt }}" width="{{ page.hero_width }}" height="{{ page.hero_height }}" style="view-transition-name: project-{{ page.slug | slugify }};"></a>
           <figcaption>{% if page.hero_caption %}{{ page.hero_caption }}{% endif %}<a class="project-hero__full-size" href="{{ page.hero_image | relative_url }}">Open full-size image</a></figcaption>
