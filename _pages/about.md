@@ -20,7 +20,7 @@ redirect_from:
       <a class="portfolio-button" href="{{ '/projects/' | relative_url }}">Explore projects</a>
       <a class="portfolio-button" href="mailto:{{ site.author.email }}">Email me</a>
     </div>
-    <p class="home-brief-link"><a href="{{ '/files/Aaron_Lin_engineering_portfolio.pdf' | relative_url }}">5-page engineering brief · PDF · 2.1 MB</a></p>
+    <p class="home-brief-link"><a href="{{ '/files/Aaron_Lin_engineering_portfolio.pdf' | relative_url }}">5-page engineering brief · PDF · 2.4 MB</a></p>
   </div>
   <aside class="home-hero-profile" aria-label="Aaron Lin contact information">
     <div class="home-profile-portrait">
