@@ -46,7 +46,9 @@ The chassis used an MDF lower housing for the electronics, an acrylic upper hous
 
 The lower housing carried the drive and control hardware. Standoffs supported the upper housing and fan assembly, while the funnel connected the nozzle to the fan inlet. This arrangement made the air path, fan supports, motor mounts, and sensor positions part of the same packaging problem.
 
-{% include project-figure.html src="/images/projects/deskinator/cad.jpg" alt="CAD assembly of the desk-cleaning robot showing the nozzle and fan housing" width="1234" height="946" caption="Team CAD assembly showing the housing, fan opening, front nozzle, and wheel layout." %}
+<div class="video-grid video-grid--single">
+  {% include project-cad-video.html src="/files/ek210-assembly.mp4" poster="/images/projects/deskinator/ek210-assembly-poster.jpg" label="Rotating view of the Deskinator team assembly" caption="The red nozzle feeds into the fan housing. I left the side panels off so you can see where the Arduino sits on the lower deck." duration="0:07" still="/images/projects/deskinator/cad.jpg" %}
+</div>
 
 ## Approach
 
@@ -96,7 +98,7 @@ The IR bench results helped establish a useful sensing distance. During driving 
 
 A 9 V supply powered the Arduino, and a separate 12 V battery supplied the fan and drive system. A buck converter reduced the battery voltage for the motor driver. Separating the supplies let the team package the controller, sensors, motor driver, and high-current fan around their different electrical needs.
 
-The power budget used 12 V and 1.95 A for the fan, giving a 23.4 W estimate. Motor current readings came from unloaded bench tests, with a large uncertainty allowance in the report. Battery-life calculations therefore remained estimates pending loaded, full-system runtime testing.
+The power budget used 12 V and 1.95 A for the fan, giving a 23.4 W estimate. Motor current readings came from unloaded bench tests, with a large uncertainty allowance in the report. We used those readings to estimate battery life. Running the motors under load could change that estimate.
 
 The bill of materials totaled **$144.72 against a $200 budget**, leaving $55.28. Several stockroom components and printed parts were entered at zero cost, so the total reflects the report's sourcing assumptions.
 

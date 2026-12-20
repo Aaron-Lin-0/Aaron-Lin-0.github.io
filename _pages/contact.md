@@ -14,4 +14,5 @@ I'm seeking a **Summer 2027 internship** in mechanical design, aerospace, or pro
 - **Resume:** [Download my current resume (PDF)]({{ '/files/Aaron_Lin_resume_2026.pdf' | relative_url }})
 - **Engineering brief:** [View the five-page engineering brief (PDF)]({{ '/files/Aaron_Lin_engineering_portfolio.pdf' | relative_url }})
 
-I'm based in Boston and study mechanical engineering at Boston University, with an aerospace concentration and a Materials Science & Engineering minor. Expected graduation: May 2028.
+I'm based in Boston and study mechanical engineering at Boston University, with an aerospace concentration and a Materials Science & Engineering minor.<br>
+Expected graduation: May 2028.

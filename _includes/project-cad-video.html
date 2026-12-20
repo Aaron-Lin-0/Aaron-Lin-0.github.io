@@ -1,0 +1,17 @@
+<figure class="cad-video">
+  <div class="cad-player">
+    <video controls loading="lazy" width="1920" height="1080" preload="none" playsinline aria-label="{{ include.label | escape }}" poster="{{ include.poster | relative_url }}">
+      <source src="{{ include.src | relative_url }}" type="video/mp4">
+      <a href="{{ include.src | relative_url }}" download>Download {{ include.label | escape }}</a>
+    </video>
+  </div>
+  <figcaption>
+    {{ include.caption | escape }}
+    <span class="cad-video-links">
+      <span>{{ include.duration }} · Silent</span>
+      <a href="{{ include.src | relative_url }}" download aria-label="Download {{ include.label | escape }} at 1080p">{% if include.high %}Save 1080p{% else %}Download MP4{% endif %}</a>
+      {% if include.high %}<a href="{{ include.high | relative_url }}" aria-label="Watch {{ include.label | escape }} at 1440p">View 1440p</a>{% endif %}
+      {% if include.still %}<a href="{{ include.still | relative_url }}" aria-label="Open still image of {{ include.label | escape }}">View still</a>{% endif %}
+    </span>
+  </figcaption>
+</figure>

@@ -5,32 +5,31 @@ sitemap: false
 ---
 # Aaron Lin - Engineering Portfolio
 
-> Aaron Lin is a Boston University mechanical engineering student with an aerospace concentration and a Materials Science & Engineering minor, seeking Summer 2027 internships in mechanical design, aerospace, or product development. Expected graduation: May 2028.
+I study mechanical engineering at Boston University with an aerospace concentration and a Materials Science & Engineering minor. I expect to graduate in May 2028 and am looking for a Summer 2027 internship in mechanical design, aerospace, or product development.
 
-This portfolio is Aaron's first-party account of his engineering experience and project work. It includes CAD, analysis, fabrication, integration, and test evidence. Project pages distinguish individual contributions from team outcomes and state analysis assumptions and limitations. ARGO remains in progress. The current milestones document the team’s progress.
+## Background
 
-## Candidate background
-
-- [About Aaron]({{ '/' | absolute_url }}): Introduction, internship interests, selected projects, and technical skills.
+- [About me]({{ '/' | absolute_url }}): Introduction, internship interests, selected projects, and technical skills.
 - [Experience]({{ '/cv/' | absolute_url }}): Boston University Rocket Propulsion Group work, Culturon optical emission spectroscopy and chamber benchmarking, education, and skills.
 - [Resume (PDF)]({{ '/files/Aaron_Lin_resume_2026.pdf' | absolute_url }}): Downloadable resume.
 - [Contact]({{ '/contact/' | absolute_url }}): Professional email and LinkedIn profile.
 
 ## Skills
 
-The following skills are also listed on the [portfolio]({{ '/#skills' | absolute_url }}) and [Experience page]({{ '/cv/#skills' | absolute_url }}). Project and experience descriptions provide context for their use.
 {% for group in site.data.skills %}
 - **{{ group.name }}:** {{ group.items | join: '; ' }}.
 {% endfor %}
 
-## Engineering evidence
+## Projects
 
 - [Project index]({{ '/projects/' | absolute_url }}): Current and completed work with links to detailed case studies.
 - [Rocket nozzle]({{ '/projects/rocket-nozzle/' | absolute_url }}): Completed resin nozzle design and fabrication, 7.87 lbf (35.0 N) of calculated thrust under optimal conditions, pressure-only simulation, and team static-fire integration. The case study covers CAD interfaces, manufacturing tradeoffs, CDR feedback on plot scales, and the instrumentation-calibration gap.
-- [The Deskinator]({{ '/projects/ek210-deskinator/' | absolute_url }}): Aaron wrote the Arduino C++ navigation firmware and helped troubleshoot suction. The team upgraded from 6 V motors to 12 V, 300 RPM motors. The robot collected 72 of 95 rice grains (76%) in a hand-held suction test, and the team placed in the top four of about 20 groups. The case study includes sensor bench tests, fabrication, firmware, and power and parts budgets.
+- [The Deskinator]({{ '/projects/ek210-deskinator/' | absolute_url }}): I wrote the Arduino C++ navigation firmware and helped troubleshoot suction. We upgraded from 6 V motors to 12 V, 300 RPM motors. The robot collected 72 of 95 rice grains (76%) in a hand-held suction test, and we placed in the top four of about 20 groups. The case study includes sensor bench tests, fabrication, firmware, and power and parts budgets.
 - [ARGO aerodynamic fairing]({{ '/projects/argo-fairing/' | absolute_url }}): In-progress aerodynamic concept comparison using ANSYS Fluent and OpenRocket.
-- [Motor-driven lifting gearbox]({{ '/projects/me358-gearbox/' | absolute_url }}): Aaron led the SolidWorks assembly design and machined both shafts for a 7 kg design load. The team lifted a 6.35 kg jug. Aaron estimated a rise of 28 cm over 12 seconds from the bench video, averaging 2.3 cm/s.
-- [ME360 Cartesian fishing game]({{ '/projects/me360/' | absolute_url }}): Aaron led SolidWorks design for the belt-driven gantry and modeled and 3D-printed seven custom mounts and brackets. A hand-guided test recorded three magnetic pickups and releases. The team demonstrated all three rounds in class.
-- [ME360 motor speed control cart]({{ '/projects/me360-speed-control/' | absolute_url }}): Aaron designed the chassis in SolidWorks. The team completed 6 ft and 10 ft one-way classroom trials, returning with a freestanding 12-inch bar upright. The page includes practice footage and the theoretical tipping threshold. The official competition time remains unverified.
-- [ME360 Cartesian pen plotter]({{ '/projects/me360-plotter/' | absolute_url }}): The team developed a single lead-screw stage into a two-axis plotter and used G-code to produce recognizable square and circular traces. Accuracy and repeatability were not measured.
+- [Motor-driven lifting gearbox]({{ '/projects/me358-gearbox/' | absolute_url }}): I led the SolidWorks assembly design and machined both shafts for a 7 kg design load. We lifted a 6.35 kg jug. I estimated a rise of 28 cm over 12 seconds from the bench video, averaging 2.3 cm/s.
+- [ME360 Cartesian fishing game]({{ '/projects/me360/' | absolute_url }}): I led SolidWorks design for the belt-driven gantry and modeled and 3D-printed seven custom mounts and brackets. In a hand-guided test, the magnet picked up and released three pieces. We demonstrated all three rounds in class.
+- [ME360 motor speed control cart]({{ '/projects/me360-speed-control/' | absolute_url }}): I designed the chassis in SolidWorks. We completed 6 ft and 10 ft one-way classroom trials, returning with a freestanding 12-inch bar upright. The page includes practice footage and the theoretical tipping threshold.
+- [ME360 Cartesian pen plotter]({{ '/projects/me360-plotter/' | absolute_url }}): We developed a single lead-screw stage into a two-axis plotter and used G-code to produce recognizable square and circular traces. Accuracy and repeatability were not measured.
+- [Mechanical system dynamics]({{ '/projects/mechanical-system-dynamics/' | absolute_url }}): I ran 98 coupled-cart simulations in Python and compared the motion near resonance with the steady-state response.
+- [Flow past a sphere]({{ '/projects/sphere-flow-cfd/' | absolute_url }}): My lab partner and I simulated flow in silicone oil and water in COMSOL. In oil, our simulated drag was about 22% higher than Stokes’ law predicted.
 - [Engineering brief (PDF)]({{ '/files/Aaron_Lin_engineering_portfolio.pdf' | absolute_url }}): Selected project summaries and engineering artifacts.

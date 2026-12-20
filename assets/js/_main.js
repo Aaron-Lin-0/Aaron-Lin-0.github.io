@@ -189,6 +189,32 @@ function initProjectImageViewer() {
   }
 }
 
+// Keep the native control bar off the drawing until the viewer starts playback.
+function initCadPlayers() {
+  document.querySelectorAll('.cad-player video').forEach(video => {
+    if (!video.paused || video.currentTime) return;
+    const play = document.createElement('button');
+    play.type = 'button';
+    play.className = 'cad-play';
+    play.setAttribute('aria-label', 'Play ' + video.getAttribute('aria-label'));
+    play.textContent = 'Play';
+
+    function showControls() {
+      video.controls = true;
+      play.remove();
+    }
+
+    play.addEventListener('click', () => {
+      showControls();
+      video.focus({ preventScroll: true });
+      video.play().catch(() => { /* The native controls allow a retry. */ });
+    });
+    video.addEventListener('play', showControls, { once: true });
+    video.after(play);
+    video.controls = false;
+  });
+}
+
 function initVideoQuality() {
   document.querySelectorAll('[data-video-quality-grid]').forEach(grid => {
     grid.querySelectorAll('[data-video-quality]').forEach(figure => {
@@ -243,6 +269,7 @@ $(document).ready(function () {
 
   // Add progressive navigation for longer project case studies
   initProjectToc();
+  initCadPlayers();
   initVideoQuality();
   initProjectImageViewer();
 
